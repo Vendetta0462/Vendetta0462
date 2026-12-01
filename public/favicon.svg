@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0F2043"/>
+  <circle cx="32" cy="32" r="22" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#F8FAFC" letter-spacing="0.5">NM</text>
+</svg>

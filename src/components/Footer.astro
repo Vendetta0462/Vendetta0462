@@ -1,0 +1,26 @@
+---
+import type { MasterArchive } from "../lib/archive";
+import type { Locale } from "../lib/text";
+import type { getUi } from "../i18n/ui";
+
+interface Props {
+  archive: MasterArchive;
+  locale: Locale;
+  labels: ReturnType<typeof getUi>;
+}
+const { archive, labels } = Astro.props;
+const profile = archive.profile;
+---
+
+<footer class="no-print border-t border-[var(--border-subtle)]">
+  <div class="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 text-sm text-[var(--text-muted)] sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+    <p>
+      {profile.fullName} · {labels.archiveNote}
+    </p>
+    <div class="flex gap-4">
+      <a href={profile.links.github}>GitHub</a>
+      <a href={profile.links.linkedin}>LinkedIn</a>
+      <a href={profile.links.orcid}>ORCID</a>
+    </div>
+  </div>
+</footer>

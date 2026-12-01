@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ResearchCard from "../components/ResearchCard.astro";
+import { filterForSite, loadArchive } from "../lib/archive";
+import { getUi } from "../i18n/ui";
+
+const locale = "en";
+const archive = loadArchive();
+const labels = getUi(locale);
+const items = filterForSite(archive.research);
+---
+
+<BaseLayout
+  archive={archive}
+  locale={locale}
+  pathname="/research"
+  title={`${labels.nav.research} · ${archive.profile.fullName}`}
+  description={labels.researchIntro}
+>
+  <header class="max-w-3xl py-10 sm:py-16">
+    <p class="eyebrow">01 / {labels.nav.research}</p>
+    <h1 class="mt-4 text-5xl font-semibold">{labels.nav.research}</h1>
+    <p class="mt-5 text-lg leading-8 text-[var(--text-secondary)]">{labels.researchIntro}</p>
+  </header>
+  <div class="space-y-12">
+    {items.map((item) => (
+      <ResearchCard item={item} locale={locale} />
+    ))}
+  </div>
+</BaseLayout>

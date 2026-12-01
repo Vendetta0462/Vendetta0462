@@ -1,0 +1,71 @@
+- id: "racimo-science-clubs"
+  title:
+    en: "Science Clubs Leader & Advisor"
+    es: "Líder y Asesor de Clubes Científicos"
+  category: "outreach"
+  organization: "RACiMo-Móncora / RACiMo-Orquídeas Projects"
+  period:
+    en: "Feb 2023 – May 2026"
+    es: "Feb 2023 – May 2026"
+  dateSort: "2026-05"
+  description:
+    en: "Designed interactive science kits and taught Python/data-science tools for school children across Santander."
+    es: "Diseñé kits científicos interactivos y enseñé herramientas de análisis de datos a estudiantes de colegios en Santander."
+  tags: ["outreach", "citizen-science", "racimo"]
+  featured: true
+  showOnSite: true
+  showInCv: true
+
+- id: "latin-hire-tutor"
+  title:
+    en: "Online STEM Tutor"
+    es: "Tutor STEM en Línea"
+  category: "teaching"
+  organization: "Latin Hire (Tutor.com)"
+  period:
+    en: "Jul 2024 – Present"
+    es: "Jul 2024 – Presente"
+  dateSort: "2024-07"
+  description:
+    en: "Educated US university students in calculus, differential equations, and classical mechanics through the Tutor.com platform."
+    es: "Asesoría académica a estudiantes universitarios en cálculo, ecuaciones diferenciales y mecánica clásica mediante la plataforma Tutor.com."
+  tags: ["teaching", "math", "physics"]
+  featured: false
+  showOnSite: true
+  showInCv: true
+
+- id: "uis-judo-captain"
+  title:
+    en: "UIS Varsity Judo Team Captain"
+    es: "Capitán de la Selección de Judo UIS"
+  category: "leadership"
+  organization: "Universidad Industrial de Santander"
+  period:
+    en: "2022 – 2025"
+    es: "2022 – 2025"
+  dateSort: "2025-01"
+  description:
+    en: "Represented the university in two national competitions; served as team captain promoting leadership, discipline, and personal growth."
+    es: "Representé a la universidad en dos campeonatos nacionales; me desempeñé como capitán promoviendo liderazgo, disciplina y trabajo en equipo."
+  tags: ["leadership", "sports"]
+  featured: false
+  showOnSite: true
+  showInCv: true
+
+- id: "ipt-2022-loc"
+  title:
+    en: "Local Organizing Committee Member"
+    es: "Miembro del Comité Organizador Local"
+  category: "leadership"
+  organization: "International Physicists' Tournament (IPT 2022)"
+  period:
+    en: "2022"
+    es: "2022"
+  dateSort: "2022-05"
+  description:
+    en: "Coordinated international university physics tournament logistics at Universidad Industrial de Santander."
+    es: "Coordinación logística del torneo internacional universitario de física (IPT 2022) en la Universidad Industrial de Santander."
+  tags: ["leadership", "physics"]
+  featured: false
+  showOnSite: true
+  showInCv: true

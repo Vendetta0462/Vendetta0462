@@ -1,0 +1,12 @@
+id: example-tailored
+lang: en
+includePhone: true
+includeIds:
+  - umayor-rmf-2025
+  - grupo-halley-uis
+selectedEmails:
+  - gmail
+  - ubc
+excludeIds: []
+outputTexPath: cv/tailored/example-tailored.tex
+outputPdfPath: cv/tailored/example-tailored.pdf

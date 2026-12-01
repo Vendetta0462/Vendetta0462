@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { filterForSite, loadArchive, localize } from "../../lib/archive";
+import { getUi } from "../../i18n/ui";
+
+const locale = "es";
+const archive = loadArchive();
+const labels = getUi(locale);
+---
+
+<BaseLayout
+  archive={archive}
+  locale={locale}
+  pathname="/es/outreach"
+  title={`${labels.nav.outreach} · ${archive.profile.fullName}`}
+  description={labels.outreachIntro}
+>
+  <header class="max-w-3xl py-10 sm:py-16">
+    <p class="eyebrow">03 / {labels.nav.outreach}</p>
+    <h1 class="mt-4 text-5xl font-semibold">{labels.nav.outreach}</h1>
+    <p class="mt-5 text-lg leading-8 text-[var(--text-secondary)]">{labels.outreachIntro}</p>
+  </header>
+  <div class="grid gap-x-10 gap-y-12 md:grid-cols-2">
+    {filterForSite(archive.outreach).map((item) => (
+      <article class="border-t border-[var(--border-subtle)] pt-5">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-link)]">
+          {localize(item.period, locale)}
+        </p>
+        <h2 class="mt-3 text-2xl font-semibold">{localize(item.title, locale)}</h2>
+        <p class="mt-1 text-sm text-[var(--text-muted)]">{item.organization}</p>
+        <p class="mt-4 leading-7 text-[var(--text-secondary)]">
+          {localize(item.description, locale)}
+        </p>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

@@ -1,0 +1,84 @@
+fullName: "Nicolas Mantilla Molina"
+citationName: "N. Mantilla-Molina"
+initials: "NM"
+headline:
+  en: "Computational & Theoretical Nuclear Physics · B.Sc. in Physics (Cum Laude, UIS)"
+  es: "Física Nuclear Teórica y Computacional · Físico (Cum Laude, UIS)"
+cvSubtitle:
+  en: "Computational & Theoretical Nuclear Physics"
+  es: "Física Nuclear Teórica y Computacional"
+location:
+  en: "Bucaramanga, Colombia"
+  es: "Bucaramanga, Colombia"
+statusBadge:
+  en: "B.Sc. Cum Laude · Former MITACS Scholar at TRIUMF/UBC"
+  es: "Físico Cum Laude · Ex-becario MITACS en TRIUMF/UBC"
+shortBio:
+  en: "High-honors Physics graduate specializing in quantum many-body theory (VS-IMSRG), relativistic nuclear astrophysics (RMF/TOV), high-performance scientific computing, and citizen science outreach across Latin America."
+  es: "Físico graduado con honores Cum Laude especializado en teoría cuántica de muchos cuerpos (VS-IMSRG), astrofísica nuclear relativista (RMF/TOV), computación científica de alto rendimiento y ciencia ciudadana en América Latina."
+narrativeTitle:
+  en: "Research & Background"
+  es: "Trayectoria e Investigación"
+narrative:
+  - en: "I am a theoretical and computational nuclear physicist who graduated top of my class with Cum Laude honors (GPA 4.66 / 5.0) in Physics at Universidad Industrial de Santander (UIS) in Bucaramanga, Colombia."
+    es: "Soy físico teórico y computacional, graduado en el primer puesto de mi promoción con honores Cum Laude (promedio 4.66 / 5.0) en la Universidad Industrial de Santander (UIS) en Bucaramanga, Colombia."
+  - en: "Doing nuclear and particle physics in Latin America comes with real structural constraints—without local accelerators or dedicated experimental nuclear laboratories, working on frontier problems meant learning modern computational methods independently and building international collaborations."
+    es: "Hacer física nuclear y de partículas en América Latina implica retos estructurales reales: sin aceleradores locales ni laboratorios experimentales dedicados, trabajar en problemas de frontera exigió aprender métodos computacionales modernos de forma autónoma y construir colaboraciones internacionales."
+  - en: "For my undergraduate thesis, I collaborated with researchers at Centro Multidisciplinario de Física (Universidad Mayor, Santiago, Chile) to model dense nuclear matter equations of state using Relativistic Mean-Field (RMF) theory and integrate the Tolman-Oppenheimer-Volkoff (TOV) equations in C++ and Python. Later, as a competitive MITACS Globalink Scholar at TRIUMF / UBC in Vancouver, I performed ab-initio Valence-Space In-Medium Similarity Renormalization Group (VS-IMSRG) calculations on HPC clusters to study double-beta ($\\beta\\beta$) decay matrix element correlations in $^{48}\\text{Ca}$ and $^{76}\\text{Ge}$."
+    es: "Para mi tesis de pregrado colaboré con investigadores del Centro Multidisciplinario de Física (Universidad Mayor, Santiago de Chile) en el modelado de ecuaciones de estado de materia nuclear densa mediante teoría de campo medio relativista (RMF) y la integración de las ecuaciones de Tolman-Oppenheimer-Volkoff (TOV) en C++ y Python. Posteriormente, como becario competitivo MITACS Globalink en TRIUMF / UBC (Vancouver), realicé cálculos ab-initio con el grupo de renormalización de similitud en el medio con espacio de valencia (VS-IMSRG) en clústeres de alto rendimiento para estudiar correlaciones de elementos matriciales en decaimiento doble beta ($\\beta\\beta$) en $^{48}\\text{Ca}$ y $^{76}\\text{Ge}$."
+  - en: "Alongside theory and HPC, I have worked extensively in environmental telemetry and citizen science through Grupo Halley and the RACiMo network—bringing open-source sensors, data literacy, and physics outreach to schools across Colombia while bridging computational modeling with real-world measurements."
+    es: "Junto con la teoría y el cómputo de alto rendimiento, he trabajado activamente en telemetría ambiental y ciencia ciudadana con el Grupo Halley y la red RACiMo, llevando sensores abiertos, alfabetización de datos y divulgación científica a colegios en Colombia y conectando el modelado computacional con datos reales."
+emails:
+  - id: "gmail"
+    address: "nicomantimol1@gmail.com"
+    label:
+      en: "Personal"
+      es: "Personal"
+    showOnSite: true
+    showInCv: true
+  - id: "uis"
+    address: "nicolas2210707@correo.uis.edu.co"
+    label:
+      en: "UIS Academic"
+      es: "Académico UIS"
+    showOnSite: true
+    showInCv: true
+  - id: "ubc"
+    address: "nmanti@student.ubc.ca"
+    label:
+      en: "UBC"
+      es: "UBC"
+    showOnSite: true
+    showInCv: true
+links:
+  github: "https://github.com/Vendetta0462"
+  githubHandle: "@Vendetta0462"
+  linkedin: "https://www.linkedin.com/in/nicolasm63/"
+  linkedinHandle: "nicolasm63"
+  orcid: "https://orcid.org/0000-0003-0757-8801"
+  orcidId: "0000-0003-0757-8801"
+  scholar: "https://scholar.google.com/citations?user=wGWg3NoAAAAJ&hl=en&oi=ao"
+seo:
+  alternateNames:
+    - "N. Mantilla-Molina"
+    - "Nicolas Mantilla"
+    - "Nicolás Mantilla Molina"
+  keywords:
+    en:
+      - "Nicolas Mantilla Molina"
+      - "Nicolas Mantilla"
+      - "Theoretical Nuclear Physics"
+      - "Computational Physics"
+      - "VS-IMSRG"
+      - "Relativistic Mean-Field Theory"
+      - "Neutron Star Equations of State"
+      - "TRIUMF MITACS"
+      - "Universidad Industrial de Santander"
+    es:
+      - "Nicolas Mantilla Molina"
+      - "Nicolás Mantilla Molina"
+      - "Física Nuclear Teórica"
+      - "Física Computacional"
+      - "VS-IMSRG"
+      - "Ecuación de estado estrellas de neutrones"
+      - "Universidad Industrial de Santander"

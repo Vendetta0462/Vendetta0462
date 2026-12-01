@@ -1,0 +1,75 @@
+---
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import type { MasterArchive } from "../lib/archive";
+import type { Locale } from "../lib/text";
+import { buildPageJsonLd, buildPersonJsonLd, siteUrl } from "../lib/seo";
+import { getUi, localizedPath } from "../i18n/ui";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  archive: MasterArchive;
+  locale: Locale;
+  pathname: string;
+  title: string;
+  description: string;
+}
+
+const { archive, locale, pathname, title, description } = Astro.props;
+const labels = getUi(locale);
+const alternatePath = localizedPath(pathname, locale === "en" ? "es" : "en");
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="author" content={archive.profile.fullName} />
+    <link rel="canonical" href={siteUrl(pathname)} />
+    <link rel="alternate" hreflang={locale} href={siteUrl(pathname)} />
+    <link rel="alternate" hreflang={locale === "en" ? "es" : "en"} href={siteUrl(alternatePath)} />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={siteUrl(pathname === "/es/" ? "/" : pathname)}
+    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={siteUrl(pathname)} />
+    <title>{title}</title>
+    <script is:inline>
+      const saved = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark))
+        document.documentElement.classList.add("dark");
+    </script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(buildPersonJsonLd(archive, locale))}
+    ></script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(buildPageJsonLd(archive, locale, pathname, title))}
+    ></script>
+  </head>
+  <body>
+    <Header locale={locale} labels={labels} pathname={pathname} />
+    <main class="mx-auto w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8 lg:px-10">
+      <slot />
+    </main>
+    <Footer archive={archive} locale={locale} labels={labels} />
+    {import.meta.env.PROD && <Analytics />}
+    {import.meta.env.PROD && <SpeedInsights />}
+    <script is:inline>
+      document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      });
+    </script>
+  </body>
+</html>

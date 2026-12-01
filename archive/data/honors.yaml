@@ -1,0 +1,89 @@
+- id: "cum-laude-2026"
+  title:
+    en: "Cum Laude Honors"
+    es: "Distinción Cum Laude"
+  issuer:
+    en: "Universidad Industrial de Santander"
+    es: "Universidad Industrial de Santander"
+  year: "2026"
+  dateSort: "2026-03"
+  description:
+    en: "High academic honor conferred upon graduation at Universidad Industrial de Santander for superior cumulative GPA (4.66 / 5.0, ranked #1 in the Physics Department) and academic merit."
+    es: "Alta distinción académica conferida al graduarse en la Universidad Industrial de Santander por promedio acumulado sobresaliente (4.66 / 5.0, puesto #1 en la Escuela de Física) y mérito académico."
+  tags: ["academic", "honors"]
+  featured: true
+  showOnSite: true
+  showInCv: true
+
+- id: "mitacs-globalink-2026"
+  title:
+    en: "MITACS Globalink Research Internship"
+    es: "Beca de Investigación MITACS Globalink"
+  issuer:
+    en: "Mitacs / TRIUMF / UBC"
+    es: "Mitacs / TRIUMF / UBC"
+  year: "2026"
+  dateSort: "2026-05"
+  description:
+    en: "Highly competitive international fellowship funding a summer theoretical nuclear physics research stay at TRIUMF / University of British Columbia (Vancouver, Canada)."
+    es: "Beca internacional altamente competitiva que financió una estancia de investigación de verano en física nuclear teórica en TRIUMF / University of British Columbia (Vancouver, Canadá)."
+  tags: ["fellowship", "nuclear-physics", "triumf"]
+  featured: true
+  showOnSite: true
+  showInCv: true
+
+- id: "uis-international-grants-2025"
+  title:
+    en: "International Research Travel & Living Grants"
+    es: "Becas Internacionales de Movilidad y Manutención para Investigación"
+  issuer:
+    en: "Department of Foreign Affairs & Faculty of Science, UIS"
+    es: "Dirección de Relaciones Exteriores y Facultad de Ciencias, UIS"
+  year: "2025"
+  dateSort: "2025-09"
+  description:
+    en: "Travel Grant awarded by the Department of Foreign Affairs, UIS and Living Expenses Grant awarded by the Faculty of Science, UIS for a research stay at Centro Multidisciplinario de Física, Universidad Mayor (Santiago, Chile)."
+    es: "Auxilio de viaje otorgado por la Dirección de Relaciones Exteriores (UIS) y auxilio de manutención otorgado por la Facultad de Ciencias (UIS) para estancia de investigación en el Centro Multidisciplinario de Física, Universidad Mayor (Santiago, Chile)."
+  tags: ["grant", "nuclear-astrophysics"]
+  featured: false
+  showOnSite: true
+  showInCv: true
+
+- id: "distinguished-student-2024-2025"
+  title:
+    en: "Distinguished Student Award (Two Consecutive Semesters)"
+    es: "Distinción Estudiante Distinguido (Dos Semestres Consecutivos)"
+  issuer:
+    en: "Universidad Industrial de Santander"
+    es: "Universidad Industrial de Santander"
+  year: "2024 – 2025"
+  dateSort: "2025-02"
+  description:
+    en: "Awarded tuition waivers for achieving the highest overall semester grade point average in the entire Physics Department."
+    es: "Exención de matrícula otorgada por obtener el promedio ponderado semestral más alto de toda la Escuela de Física."
+  tags: ["academic", "honors"]
+  featured: true
+  showOnSite: true
+  showInCv: true
+
+- id: "grupo-halley-grants"
+  title:
+    en: "Grupo Halley Research Grants"
+    es: "Becas de Investigación Grupo Halley"
+  issuer:
+    en: "Grupo Halley, UIS"
+    es: "Grupo Halley, UIS"
+  year: "2023, 2025"
+  dateSort: "2025-10"
+  description:
+    en: "Competitive group research mobility grants supporting participation in national scientific schools and conferences."
+    es: "Becas de movilidad científica para representar a la universidad en escuelas y encuentros nacionales."
+  subitems:
+    - en: "Travel and accommodation funding to participate in the AstroTwinCoLO 2023 Cosmological Simulations School at Universidad de Antioquia (Medellín, Colombia)."
+      es: "Financiación de viaje y alojamiento para participar en la escuela de simulaciones cosmológicas AstroTwinCoLO 2023 en la Universidad de Antioquia (Medellín, Colombia)."
+    - en: "Institutional grant to represent the university and present research at the RedColSI 2025 Colombian Research Incubators Annual Meeting (San Gil, Colombia)."
+      es: "Beca institucional para representar a la universidad y presentar resultados en el Encuentro Nacional RedColSI 2025 (San Gil, Colombia)."
+  tags: ["grant", "outreach"]
+  featured: false
+  showOnSite: true
+  showInCv: true

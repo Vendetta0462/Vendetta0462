@@ -1,0 +1,39 @@
+---
+import type { Research } from "../lib/archive";
+import { localize } from "../lib/archive";
+import { renderMathHtml } from "../lib/text";
+import type { Locale } from "../lib/text";
+
+interface Props {
+  item: Research;
+  locale: Locale;
+}
+const { item, locale } = Astro.props;
+---
+
+<article class="border-l-2 border-[var(--accent-link)] pl-5">
+  <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-link)]">
+    {localize(item.period, locale)}
+  </p>
+  <h3 class="mt-2 text-2xl font-semibold">{item.role[locale] ?? item.role.en}</h3>
+  <p class="mt-1 text-sm text-[var(--text-muted)]">
+    {item.institution} · {item.location[locale] ?? item.location.en}
+  </p>
+  <p
+    class="mt-4 leading-7 text-[var(--text-secondary)]"
+    set:html={renderMathHtml(localize(item.summary, locale))}
+  />
+  <ul class="mt-4 space-y-2 text-sm leading-6 text-[var(--text-secondary)]">
+    {item.bullets.map((bullet) => (
+      <li class="flex gap-2">
+        <span class="text-[var(--accent-link)]">—</span>
+        <span set:html={renderMathHtml(localize(bullet, locale))} />
+      </li>
+    ))}
+  </ul>
+  <div class="mt-4 flex flex-wrap gap-2">
+    {item.methods.map((method) => (
+      <span class="tag">{method}</span>
+    ))}
+  </div>
+</article>

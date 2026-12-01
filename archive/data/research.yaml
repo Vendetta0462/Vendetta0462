@@ -1,0 +1,82 @@
+- id: "triumf-mitacs-2026"
+  institution: "TRIUMF — Canada's Particle Accelerator Centre / UBC"
+  department:
+    en: "Theory Department"
+    es: "Departamento de Física Teórica"
+  location:
+    en: "Vancouver, BC, Canada"
+    es: "Vancouver, BC, Canadá"
+  role:
+    en: "Theoretical Nuclear Physics Research Intern (MITACS Scholar)"
+    es: "Pasante de Investigación en Física Nuclear Teórica (Becario MITACS)"
+  period:
+    en: "May 2026 – Aug 2026"
+    es: "May 2026 – Ago 2026"
+  dateSort: "2026-05"
+  summary:
+    en: "Ab-initio quantum many-body calculations of neutrinoless and two-neutrino double-beta ($\\beta\\beta$) decay matrix elements in medium-mass nuclei ($^{48}\\text{Ca}$, $^{76}\\text{Ge}$) using VS-IMSRG."
+    es: "Cálculos ab-initio de muchos cuerpos cuánticos de elementos matriciales de decaimiento doble beta con y sin neutrinos ($\\beta\\beta$) en núcleos de masa intermedia ($^{48}\\text{Ca}$, $^{76}\\text{Ge}$) mediante VS-IMSRG."
+  bullets:
+    - en: "Performed quantum many-body calculations applying Valence-Space In-Medium Similarity Renormalization Group (VS-IMSRG) decoupling to medium-mass nuclear isotopes ($^{48}\\text{Ca}$, $^{76}\\text{Ge}$)."
+      es: "Realicé cálculos cuánticos de muchos cuerpos aplicando desacoplamiento por Grupo de Renormalización de Similitud en el Medio con Espacio de Valencia (VS-IMSRG) a isótopos de masa intermedia ($^{48}\\text{Ca}$, $^{76}\\text{Ge}$)."
+    - en: "Worked with high-performance C++ and Python automation scripts for HPC clusters running under Slurm to compute nuclear matrix element correlations."
+      es: "Trabajé con código C++ de alto rendimiento y scripts de automatización en Python para clústeres HPC bajo Slurm con el fin de calcular correlaciones de elementos matriciales nucleares."
+  methods: ["VS-IMSRG", "C++", "Python", "Slurm HPC", "OpenMP"]
+  tags: ["nuclear-physics", "vs-imsrg", "hpc", "triumf"]
+  featured: true
+  showOnSite: true
+  showInCv: true
+
+- id: "umayor-rmf-2025"
+  institution: "Centro Multidisciplinario de Física, Universidad Mayor"
+  location:
+    en: "Santiago, Chile"
+    es: "Santiago, Chile"
+  role:
+    en: "Computational Physics Researcher"
+    es: "Investigador en Física Computacional"
+  period:
+    en: "Sep 2025"
+    es: "Sep 2025"
+  dateSort: "2025-09"
+  summary:
+    en: "Numerical modeling of dense nuclear matter equations of state (EoS) within Relativistic Mean-Field (RMF) theory and neutron star mass-radius curves via TOV integration."
+    es: "Modelado numérico de ecuaciones de estado (EoS) de materia nuclear densa en teoría de campo medio relativista (RMF) y curvas masa-radio de estrellas de neutrones mediante integración TOV."
+  bullets:
+    - en: "Solved numerically non-linear, coupled field equations governing dense nuclear matter equations of state (EoS) within Relativistic Mean-Field (RMF) theory."
+      es: "Resolví numéricamente ecuaciones de campo acopladas y no lineales que gobiernan la ecuación de estado (EoS) de materia nuclear densa dentro de la teoría de campo medio relativista (RMF)."
+    - en: "Integrated Tolman-Oppenheimer-Volkoff (TOV) hydrostatic equilibrium equations in Python to model neutron star mass-radius limits, nuclear saturation, and causality bounds."
+      es: "Integré las ecuaciones de equilibrio hidrostático de Tolman-Oppenheimer-Volkoff (TOV) en Python para modelar límites de masa-radio en estrellas de neutrones, saturación nuclear y cotas de causalidad."
+  methods: ["RMF Theory", "TOV Equations", "Python", "SciPy", "C++"]
+  tags: ["nuclear-astrophysics", "rmf", "tov", "computational"]
+  featured: true
+  showOnSite: true
+  showInCv: true
+
+- id: "grupo-halley-uis"
+  institution: "Grupo Halley de Astronomía y Ciencias del Espacio, UIS"
+  location:
+    en: "Bucaramanga, Colombia"
+    es: "Bucaramanga, Colombia"
+  role:
+    en: "Undergraduate Research Assistant & Data Manager"
+    es: "Asistente de Investigación de Pregrado y Gestor de Datos"
+  period:
+    en: "Sep 2023 – Present"
+    es: "Sep 2023 – Presente"
+  dateSort: "2023-09"
+  summary:
+    en: "Computational astroparticle/plasma/fluid simulations alongside environmental telemetry data pipelines and open-data publishing for the RACiMo citizen science network."
+    es: "Simulaciones computacionales de astropartículas, plasma y fluidos junto con pipelines de telemetría ambiental y publicación abierta de datos para la red de ciencia ciudadana RACiMo."
+  bullets:
+    - en: "Participated in interdisciplinary sub-projects covering astroparticle physics simulations, computational plasma physics, and numerical solvers for fluid dynamics."
+      es: "Participé en subproyectos interdisciplinarios sobre simulaciones en física de astropartículas, física de plasmas computacional y solucionadores numéricos para dinámica de fluidos."
+    - en: "Processed spatial and temporal environmental sensor telemetry for the RACiMo project using Python data pipelines."
+      es: "Procesé telemetría espacial y temporal de sensores ambientales para el proyecto RACiMo mediante pipelines de datos en Python."
+    - en: "Managed data logging and publishing workflows for weather station measurements in the RACiMo-Orquídeas project."
+      es: "Gestioné el registro y la publicación de datos de estaciones meteorológicas en el proyecto RACiMo-Orquídeas."
+  methods: ["Python", "Data Pipelines", "COMSOL", "Environmental Telemetry"]
+  tags: ["citizen-science", "racimo", "computational", "astroparticle"]
+  featured: true
+  showOnSite: true
+  showInCv: true

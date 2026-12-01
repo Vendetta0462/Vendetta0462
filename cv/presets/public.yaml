@@ -1,0 +1,10 @@
+id: public
+lang: en
+includePhone: false
+selectedEmails:
+  - gmail
+  - uis
+  - ubc
+excludeIds: []
+outputTexPath: cv/generated/Nicolas_Mantilla_Molina_CV.tex
+outputPdfPath: public/files/Nicolas_Mantilla_Molina_CV.pdf

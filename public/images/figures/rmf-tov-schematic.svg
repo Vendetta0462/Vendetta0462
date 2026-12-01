@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">RMF TOV neutron star schematic</title>
+  <desc id="desc">Schematic mass-radius curves for neutron-star equations of state.</desc>
+  <rect width="640" height="360" fill="#f8fafc"/>
+  <g fill="none" stroke="#cbd5e1" stroke-width="1">
+    <path d="M80 300H580M80 300V40"/>
+    <path d="M80 248H580M80 196H580M80 144H580M80 92H580M180 300V40M280 300V40M380 300V40M480 300V40"/>
+  </g>
+  <g fill="#64748b" font-family="monospace" font-size="15">
+    <text x="80" y="326">10</text><text x="180" y="326">11</text><text x="280" y="326">12</text>
+    <text x="380" y="326">13</text><text x="480" y="326">14</text><text x="564" y="326">15 km</text>
+    <text x="36" y="304">0</text><text x="36" y="252">1</text><text x="36" y="200">2</text>
+    <text x="36" y="148">3</text><text x="36" y="96">M</text>
+  </g>
+  <path d="M120 78 C170 50 235 72 285 112 C350 164 390 202 435 248 C470 280 520 286 550 292"
+        fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <path d="M120 58 C205 86 260 126 320 174 C390 230 470 268 550 274"
+        fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="9 8"/>
+  <circle cx="435" cy="248" r="7" fill="#1d4ed8"/>
+  <g font-family="sans-serif" font-size="17" fill="#0f172a">
+    <text x="168" y="42" font-weight="700">RMF EoS + TOV</text>
+    <text x="168" y="64">schematic mass-radius relation</text>
+  </g>
+</svg>

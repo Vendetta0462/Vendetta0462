@@ -1,0 +1,65 @@
+---
+import type { Locale } from "../lib/text";
+import type { getUi } from "../i18n/ui";
+import { localizedPath } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  labels: ReturnType<typeof getUi>;
+  pathname: string;
+}
+
+const { locale, labels, pathname } = Astro.props;
+const links = [
+  ["research", labels.nav.research, "/research"],
+  ["publications", labels.nav.publications, "/publications"],
+  ["outreach", labels.nav.outreach, "/outreach"],
+  ["cv", labels.nav.cv, "/cv"],
+];
+---
+
+<header class="no-print border-b border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-page)_88%,transparent)] backdrop-blur">
+  <nav
+    class="mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 py-5 sm:px-8 lg:px-10"
+    aria-label="Primary"
+  >
+    <a
+      class="font-serif text-xl font-semibold tracking-tight text-[var(--text-primary)]"
+      href={localizedPath("/", locale)}
+    >
+      NM<span class="text-[var(--accent-link)]">.</span>
+    </a>
+    <div class="flex items-center gap-3 text-sm">
+      <div class="hidden items-center gap-5 md:flex">
+        <a
+          class:list={["nav-link", pathname === localizedPath("/", locale) && "active"]}
+          href={localizedPath("/", locale)}
+        >
+          {labels.nav.home}
+        </a>
+        {links.map(([, label, path]) => (
+          <a
+            class:list={["nav-link", pathname === localizedPath(path, locale) ? "active" : ""]}
+            href={localizedPath(path, locale)}
+          >
+            {label}
+          </a>
+        ))}
+      </div>
+      <a
+        class="rounded border border-[var(--border-subtle)] px-2.5 py-1.5 font-mono text-xs font-medium hover:border-[var(--accent-link)]"
+        href={localizedPath(pathname, locale === "en" ? "es" : "en")}
+      >
+        {locale === "en" ? "ES" : "EN"}
+      </a>
+      <button
+        class="rounded border border-[var(--border-subtle)] px-2.5 py-1.5 text-base hover:border-[var(--accent-link)]"
+        type="button"
+        aria-label={labels.theme}
+        data-theme-toggle
+      >
+        ◐
+      </button>
+    </div>
+  </nav>
+</header>

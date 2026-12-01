@@ -1,0 +1,178 @@
+- id: "programming-languages"
+  category: "programming"
+  title:
+    en: "Programming Languages & Scientific Libraries"
+    es: "Lenguajes de Programación y Bibliotecas Científicas"
+  showOnSite: true
+  showInCv: true
+  items:
+    - id: "python"
+      name:
+        en: "Python"
+        es: "Python"
+      detail:
+        en: "NumPy, SciPy, Matplotlib, Pytest"
+        es: "NumPy, SciPy, Matplotlib, Pytest"
+      showOnSite: true
+      showInCv: true
+      tags: ["computational", "data-science"]
+    - id: "cpp"
+      name:
+        en: "C / C++"
+        es: "C / C++"
+      showOnSite: true
+      showInCv: true
+      tags: ["computational", "hpc"]
+    - id: "rust"
+      name:
+        en: "Rust"
+        es: "Rust"
+      showOnSite: true
+      showInCv: true
+      tags: ["computational"]
+    - id: "fortran"
+      name:
+        en: "Fortran"
+        es: "Fortran"
+      showOnSite: true
+      showInCv: true
+      tags: ["computational", "hpc"]
+    - id: "bash"
+      name:
+        en: "Bash / Shell Scripting"
+        es: "Bash / Scripting en Shell"
+      showOnSite: true
+      showInCv: true
+      tags: ["hpc"]
+    - id: "latex"
+      name:
+        en: "LaTeX"
+        es: "LaTeX"
+      showOnSite: true
+      showInCv: true
+      tags: ["academic"]
+    - id: "mathematica"
+      name:
+        en: "Mathematica"
+        es: "Mathematica"
+      showOnSite: true
+      showInCv: true
+      tags: ["theory"]
+    - id: "maxima"
+      name:
+        en: "Maxima"
+        es: "Maxima"
+      showOnSite: true
+      showInCv: true
+      tags: ["theory"]
+    - id: "matlab"
+      name:
+        en: "MATLAB"
+        es: "MATLAB"
+      showOnSite: true
+      showInCv: true
+      tags: ["computational"]
+
+- id: "hpc-tools"
+  category: "tools"
+  title:
+    en: "HPC, Simulation & Developer Tools"
+    es: "HPC, Simulación y Herramientas de Desarrollo"
+  showOnSite: true
+  showInCv: true
+  items:
+    - id: "linux"
+      name:
+        en: "Linux / Unix CLI"
+        es: "Linux / CLI Unix"
+      showOnSite: true
+      showInCv: true
+      tags: ["hpc"]
+    - id: "slurm"
+      name:
+        en: "Slurm Workload Manager"
+        es: "Gestor de Colas Slurm"
+      showOnSite: true
+      showInCv: true
+      tags: ["hpc"]
+    - id: "git"
+      name:
+        en: "Git / GitHub"
+        es: "Git / GitHub"
+      showOnSite: true
+      showInCv: true
+      tags: ["computational"]
+    - id: "docker-conda"
+      name:
+        en: "Docker / Conda"
+        es: "Docker / Conda"
+      showOnSite: true
+      showInCv: true
+      tags: ["computational", "hpc"]
+    - id: "openmp"
+      name:
+        en: "OpenMP"
+        es: "OpenMP"
+      showOnSite: true
+      showInCv: true
+      tags: ["hpc"]
+    - id: "cuda"
+      name:
+        en: "CUDA"
+        es: "CUDA"
+      showOnSite: true
+      showInCv: true
+      tags: ["hpc"]
+    - id: "comsol"
+      name:
+        en: "COMSOL"
+        es: "COMSOL"
+      showOnSite: true
+      showInCv: true
+      tags: ["simulation"]
+    - id: "swift"
+      name:
+        en: "SWIFT"
+        es: "SWIFT"
+      showOnSite: true
+      showInCv: true
+      tags: ["simulation", "astrophysics"]
+
+- id: "spoken-languages"
+  category: "spoken"
+  title:
+    en: "Languages"
+    es: "Idiomas"
+  showOnSite: true
+  showInCv: true
+  items:
+    - id: "spanish"
+      name:
+        en: "Spanish"
+        es: "Español"
+      detail:
+        en: "Native"
+        es: "Nativo"
+      showOnSite: true
+      showInCv: true
+      tags: ["language"]
+    - id: "english"
+      name:
+        en: "English"
+        es: "Inglés"
+      detail:
+        en: "C1/C2 Advanced Proficiency"
+        es: "Nivel Avanzado C1/C2"
+      showOnSite: true
+      showInCv: true
+      tags: ["language"]
+    - id: "french"
+      name:
+        en: "French"
+        es: "Francés"
+      detail:
+        en: "Basic / A2"
+        es: "Básico / A2"
+      showOnSite: true
+      showInCv: true
+      tags: ["language"]

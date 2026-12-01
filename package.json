@@ -1,0 +1,42 @@
+{
+  "name": "nicolasmantillamolina-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal academic website and unified career archive for Nicolas Mantilla Molina",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check && tsc --noEmit",
+    "cv:build": "tsx scripts/generate-cv.ts --preset cv/presets/public.yaml",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check ."
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.0",
+    "astro": "^5.18.2",
+    "js-yaml": "^5.5.0",
+    "katex": "^0.19.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@types/js-yaml": "^4.0.9",
+    "@types/katex": "^0.16.8",
+    "eslint": "^10.15.0",
+    "eslint-plugin-astro": "^1.7.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^5.1.1"
+  }
+}

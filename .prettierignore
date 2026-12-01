@@ -1,0 +1,7 @@
+dist
+.astro
+node_modules
+cv/generated
+cv/tailored
+archive/legacy-latex
+package-lock.json

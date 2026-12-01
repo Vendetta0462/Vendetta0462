@@ -1,0 +1,91 @@
+- id: "uis-bsc-physics"
+  institution: "Universidad Industrial de Santander (UIS)"
+  shortInstitution: "UIS"
+  location:
+    en: "Bucaramanga, Colombia"
+    es: "Bucaramanga, Colombia"
+  degree:
+    en: "B.Sc. in Physics"
+    es: "Pregrado en Física"
+  period: "2021 – 2026"
+  graduated:
+    en: "Graduated: March 2026"
+    es: "Grado: Marzo de 2026"
+  gpa: "4.66 / 5.0"
+  rank:
+    en: "Ranked #1 in the Physics Department"
+    es: "Puesto #1 de la Escuela de Física"
+  honors:
+    en: "Cum Laude Honors"
+    es: "Distinción Cum Laude"
+  thesis:
+    en: "Neutron Star Equations of State Through Relativistic Mean Field Theory"
+    es: "Ecuaciones de Estado de Estrellas de Neutrones mediante Teoría de Campo Medio Relativista"
+  coursework:
+    - id: "quantum-mechanics"
+      name:
+        en: "Quantum Mechanics I & II"
+        es: "Mecánica Cuántica I y II"
+      showOnSite: true
+      showInCv: true
+      tags: ["physics", "nuclear", "theory"]
+    - id: "quantum-field-theory"
+      name:
+        en: "Quantum Field Theory"
+        es: "Teoría Cuántica de Campos"
+      showOnSite: true
+      showInCv: true
+      tags: ["physics", "nuclear", "theory"]
+    - id: "atomic-subatomic"
+      name:
+        en: "Atomic & Subatomic Physics"
+        es: "Física Atómica y Subatómica"
+      showOnSite: true
+      showInCv: true
+      tags: ["physics", "nuclear"]
+    - id: "computational-physics"
+      name:
+        en: "Computational Physics"
+        es: "Física Computacional"
+      showOnSite: true
+      showInCv: true
+      tags: ["computational", "hpc"]
+    - id: "general-relativity"
+      name:
+        en: "General Relativity"
+        es: "Relatividad General"
+      showOnSite: true
+      showInCv: true
+      tags: ["physics", "astrophysics"]
+    - id: "statistical-mechanics"
+      name:
+        en: "Statistical Mechanics"
+        es: "Mecánica Estadística"
+      showOnSite: false
+      showInCv: false
+      tags: ["physics", "theory"]
+    - id: "electrodynamics"
+      name:
+        en: "Classical Electrodynamics"
+        es: "Electrodinámica Clásica"
+      showOnSite: false
+      showInCv: false
+      tags: ["physics", "theory"]
+    - id: "numerical-analysis"
+      name:
+        en: "Numerical Analysis"
+        es: "Análisis Numérico"
+      showOnSite: false
+      showInCv: false
+      tags: ["computational", "math"]
+    - id: "fluid-dynamics"
+      name:
+        en: "Fluid Dynamics"
+        es: "Dinámica de Fluidos"
+      showOnSite: false
+      showInCv: false
+      tags: ["physics", "computational"]
+  tags: ["education", "physics", "nuclear"]
+  featured: true
+  showOnSite: true
+  showInCv: true
