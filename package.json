@@ -11,6 +11,7 @@
     "astro": "astro",
     "check": "astro check && tsc --noEmit",
     "cv:build": "tsx scripts/generate-cv.ts --preset cv/presets/public.yaml",
+    "profile:readme": "tsx scripts/update-profile-readme.ts",
     "test": "vitest run",
     "lint": "eslint . && prettier --check ."
   },

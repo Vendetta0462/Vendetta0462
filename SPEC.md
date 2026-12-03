@@ -322,7 +322,7 @@ export function filterForSite<T extends { showOnSite: boolean }>(items: T[]): T[
 - **Ask first:**
   - Adding major new top-level routes or third-party scripts beyond Vercel Analytics & Speed Insights.
   - Changing which contact emails are displayed publicly or publishing a previously hidden (`showOnSite: false`) item.
-  - Buying/configuring a custom domain or altering `vendetta0462` GitHub profile `README.md` (currently out of scope).
+  - Buying/configuring a custom domain or changing GitHub profile settings beyond the approved profile README capability.
 - **Never:**
   - Commit secrets, API keys, or `.env` files.
   - Publish the McGill SOP verbatim as an admissions letter on the public site.

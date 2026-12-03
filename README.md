@@ -1,31 +1,62 @@
-# Nicolas Mantilla Molina Academic Site
+# Nicolas Mantilla Molina
 
-This repository contains the Astro 5 bilingual academic site and the master career archive.
+**Computational and Theoretical Nuclear Physics | B.Sc. in Physics, Cum Laude**
 
-## Commands
+I am a theoretical and computational nuclear physicist from Colombia, and a
+former MITACS Globalink Scholar at TRIUMF and the University of British
+Columbia. My work spans nuclear many-body theory, relativistic nuclear
+astrophysics, and scientific computing.
 
-- `npm run dev` — start the local development server.
-- `npm run check` — run Astro and TypeScript checks.
-- `npm run lint` — run ESLint and Prettier checks.
-- `npm test` — run the Vitest suite.
-- `npm run build` — generate the static production site in `dist/`.
-- `npm run cv:build` — generate and compile the public English CV.
-- `npx tsx scripts/generate-cv.ts --preset cv/presets/example-tailored.yaml --lang en`
-- `npx tsx scripts/generate-cv.ts --preset cv/presets/example-tailored.yaml --lang es`
+## Research and technical focus
 
-## Archive workflow
+- **Nuclear many-body physics:** ab-initio VS-IMSRG calculations and
+  double-beta decay.
+- **Nuclear astrophysics:** relativistic mean-field (RMF) models, dense nuclear
+  matter, and Tolman-Oppenheimer-Volkoff (TOV) equations.
+- **Scientific computing:** C++ and Python, including computations on
+  high-performance computing clusters.
+- **Citizen science:** environmental telemetry, open-source sensors, and
+  physics outreach.
 
-Career records live in `archive/data/*.yaml`. Each record may define `showOnSite`, `showInCv`, `featured`, `tags`, and bilingual `en`/`es` text.
+## Selected public work
 
-- Set `showOnSite: false` to hide a record from the public website.
-- Set `showInCv: false` to exclude it from public-CV defaults.
-- Keep English and Spanish text complete for every record shown on the site.
-- Run `npx vitest run tests/archive.test.ts` after archive changes.
+The project list and language summary below are refreshed from public GitHub
+repository metadata. Projects are limited to original, non-archived public
+repositories and ranked by stars, forks, and recent activity. Language counts
+reflect GitHub's primary-language label for each repository; they are not a
+measure of proficiency.
 
-## CV workflow
+<!-- featured-repositories:start -->
 
-Public CV presets live in `cv/presets/public.yaml`. Tailored presets live in `cv/presets/example-tailored.yaml`.
+### Languages represented in my public repositories
 
-A preset may set `includePhone`, `includeIds`, `excludeIds`, `includeTags`, `selectedEmails`, `lang`, and output paths. Tailored presets may include records independently of `showInCv`, but public presets must keep `includePhone: false`.
+- Jupyter Notebook — 8 repositories
+- C\+\+ — 2 repositories
+- Fortran — 1 repository
+- HTML — 1 repository
+- Mathematica — 1 repository
+- Python — 1 repository
 
-The phone number is intentionally not stored in tracked files. To include it in a local tailored CV, set `CV_PHONE` in the current shell before running the generator; never add the value to a committed preset or source file.
+### Selected projects
+
+- [LaboratoriosFisica](https://github.com/Vendetta0462/LaboratoriosFisica) — Repositorio para alojar los archivos relacionados al curso de Laboratorio de Física 1
+  1 star · 0 forks · Jupyter Notebook · Updated 2023-02-01
+- [PM\-Distribution\-Project](https://github.com/Vendetta0462/PM-Distribution-Project) — Description not provided.
+  0 stars · 1 fork · Jupyter Notebook · Updated 2024-09-05
+- [CalculosSimulaciones](https://github.com/Vendetta0462/CalculosSimulaciones) — Compendio de códigos con cálculos y simulaciones realizados con diversos fines
+  0 stars · 0 forks · Jupyter Notebook · Updated 2026-11-25
+- [HidroLab2D](https://github.com/Vendetta0462/HidroLab2D) — Laboratorio virtual para el estudio de la inestabilidad de Plateau\-Rayleigh mediante simulaciones numéricas y una interfaz gráfica interactiva\.
+  0 stars · 0 forks · Fortran · Updated 2026-05-23
+
+<!-- featured-repositories:end -->
+
+## Find me
+
+- [Personal academic website](https://nicolasmantillamolina.vercel.app)
+- [GitHub profile and contribution activity](https://github.com/Vendetta0462?tab=overview)
+- [Google Scholar](https://scholar.google.com/citations?user=wGWg3NoAAAAJ&hl=en&oi=ao)
+- [ORCID](https://orcid.org/0000-0003-0757-8801)
+- [LinkedIn](https://www.linkedin.com/in/nicolasm63/)
+
+For contact details and my current research background, see the [personal
+website](https://nicolasmantillamolina.vercel.app).

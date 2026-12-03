@@ -51,7 +51,14 @@ describe("production build SEO and privacy", () => {
   });
 
   it("includes maintainer documentation and CI automation", () => {
-    expect(fs.existsSync(path.resolve("README.md"))).toBe(true);
+    expect(fs.existsSync(path.resolve("README-site.md"))).toBe(true);
+    expect(fs.readFileSync(path.resolve("README-site.md"), "utf8")).toContain("## CV workflow");
+    expect(fs.readFileSync(path.resolve("README-site.md"), "utf8")).toContain(
+      "## GitHub profile README",
+    );
+    expect(fs.readFileSync(path.resolve("README-site.md"), "utf8")).toContain(
+      "npm run profile:readme",
+    );
     expect(fs.existsSync(path.resolve(".github/workflows/ci.yml"))).toBe(true);
   });
 });
