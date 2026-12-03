@@ -6,8 +6,8 @@ const README_PATH = path.resolve("README.md");
 const API_URL = "https://api.github.com/users/Vendetta0462/repos";
 const PAGE_SIZE = 100;
 const MAX_PAGES = 20;
-const START_MARKER = "<!-- featured-repositories:start -->";
-const END_MARKER = "<!-- featured-repositories:end -->";
+const START_MARKER = "<!-- technology-badges:start -->";
+const END_MARKER = "<!-- technology-badges:end -->";
 
 interface GitHubRepository {
   name: string;
@@ -15,12 +15,54 @@ interface GitHubRepository {
   private: boolean;
   fork: boolean;
   archived: boolean;
-  description: string | null;
   language: string | null;
-  stargazers_count: number;
-  forks_count: number;
-  pushed_at: string;
 }
+
+interface TechnologyBadge {
+  label: string;
+  color: string;
+  logo: string;
+  url: string;
+}
+
+const TECHNOLOGY_BADGES: Record<string, TechnologyBadge> = {
+  "C++": {
+    label: "C++",
+    color: "00599C",
+    logo: "cplusplus",
+    url: "https://isocpp.org/",
+  },
+  Fortran: {
+    label: "Fortran",
+    color: "734F96",
+    logo: "fortran",
+    url: "https://fortran-lang.org/",
+  },
+  HTML: {
+    label: "HTML5",
+    color: "E34F26",
+    logo: "html5",
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
+  },
+  "Jupyter Notebook": {
+    label: "Jupyter",
+    color: "F37626",
+    logo: "jupyter",
+    url: "https://jupyter.org/",
+  },
+  Mathematica: {
+    label: "Mathematica",
+    color: "DD1100",
+    logo: "wolframmathematica",
+    url: "https://www.wolfram.com/mathematica/",
+  },
+  Python: {
+    label: "Python",
+    color: "3776AB",
+    logo: "python",
+    url: "https://www.python.org/",
+  },
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -31,14 +73,12 @@ function parseRepository(value: unknown, index: number): GitHubRepository {
     throw new Error(`Invalid repository metadata at index ${index}.`);
   }
 
-  const { name, private: isPrivate, fork, archived, description, language, pushed_at } = value;
+  const { name, private: isPrivate, fork, archived, language } = value;
   const owner = value.owner.login;
-  const stars = value.stargazers_count;
-  const forks = value.forks_count;
   const validName = typeof name === "string" && /^[A-Za-z0-9._-]+$/.test(name);
   const validOwner = typeof owner === "string" && /^[A-Za-z0-9._-]+$/.test(owner);
-  const validDescription = description === null || typeof description === "string";
-  const validLanguage = language === null || typeof language === "string";
+  const validLanguage =
+    language === null || (typeof language === "string" && language.length <= 80);
 
   if (
     !validName ||
@@ -46,14 +86,7 @@ function parseRepository(value: unknown, index: number): GitHubRepository {
     typeof isPrivate !== "boolean" ||
     typeof fork !== "boolean" ||
     typeof archived !== "boolean" ||
-    !validDescription ||
-    !validLanguage ||
-    !Number.isSafeInteger(stars) ||
-    Number(stars) < 0 ||
-    !Number.isSafeInteger(forks) ||
-    Number(forks) < 0 ||
-    typeof pushed_at !== "string" ||
-    !Number.isFinite(Date.parse(pushed_at))
+    !validLanguage
   ) {
     throw new Error(`Invalid repository metadata at index ${index}.`);
   }
@@ -64,37 +97,8 @@ function parseRepository(value: unknown, index: number): GitHubRepository {
     private: isPrivate,
     fork,
     archived,
-    description,
     language,
-    stargazers_count: Number(stars),
-    forks_count: Number(forks),
-    pushed_at,
   };
-}
-
-export function selectFeaturedRepositories(
-  value: unknown,
-  owner: string,
-  limit = 4,
-): GitHubRepository[] {
-  if (!Array.isArray(value)) {
-    throw new Error("GitHub repository response must be an array.");
-  }
-  if (!Number.isInteger(limit) || limit < 1 || limit > 50) {
-    throw new Error("Featured repository limit must be between 1 and 50.");
-  }
-
-  return value
-    .map(parseRepository)
-    .filter((repository) => isEligibleRepository(repository, owner))
-    .sort(
-      (left, right) =>
-        right.stargazers_count - left.stargazers_count ||
-        right.forks_count - left.forks_count ||
-        Date.parse(right.pushed_at) - Date.parse(left.pushed_at) ||
-        (left.name < right.name ? -1 : left.name > right.name ? 1 : 0),
-    )
-    .slice(0, limit);
 }
 
 function isEligibleRepository(repository: GitHubRepository, owner: string): boolean {
@@ -117,44 +121,32 @@ function escapeMarkdownText(value: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .split("")
-    .map((character) => ("\\`*_{}[]()#+.!|~-".includes(character) ? `\\${character}` : character))
+    .map((character) => ("\\[]".includes(character) ? `\\${character}` : character))
     .join("");
 }
 
-export function renderFeaturedRepositories(repositories: GitHubRepository[]): string {
-  if (repositories.length === 0) return "_No eligible public repositories found._";
+function renderTechnologyBadge(language: string): string {
+  const technology = TECHNOLOGY_BADGES[language];
+  const label = technology?.label ?? language;
+  const color = technology?.color ?? "6E7781";
+  const logo = technology?.logo
+    ? `&logo=${technology.logo}&logoColor=white`
+    : "";
+  const image = `https://img.shields.io/badge/${encodeURIComponent(label)}-${color}?style=for-the-badge${logo}`;
+  const markdownImage = `![${escapeMarkdownText(label)}](${image})`;
 
-  return repositories
-    .map((repository) => {
-      const description = repository.description
-        ? escapeMarkdownText(repository.description)
-        : "Description not provided.";
-      const language = repository.language ? ` · ${escapeMarkdownText(repository.language)}` : "";
-      const url = `https://github.com/${encodeURIComponent(repository.owner.login)}/${encodeURIComponent(repository.name)}`;
-      const pushed = new Date(repository.pushed_at).toISOString().slice(0, 10);
-      const stars = `${repository.stargazers_count} ${repository.stargazers_count === 1 ? "star" : "stars"}`;
-      const forks = `${repository.forks_count} ${repository.forks_count === 1 ? "fork" : "forks"}`;
-
-      return [
-        `- [${escapeMarkdownText(repository.name)}](${url}) — ${description}`,
-        `  ${stars} · ${forks}${language} · Updated ${pushed}`,
-      ].join("\n");
-    })
-    .join("\n");
+  return technology ? `[${markdownImage}](${technology.url})` : markdownImage;
 }
 
-export function renderRepositoryLanguages(value: unknown, owner: string): string {
+export function renderTechnologyBadges(value: unknown, owner: string): string {
   if (!Array.isArray(value)) {
     throw new Error("GitHub repository response must be an array.");
   }
 
   const counts = new Map<string, number>();
-  for (const repository of value
-    .map(parseRepository)
-    .filter((entry) => isEligibleRepository(entry, owner))) {
-    if (repository.language) {
-      counts.set(repository.language, (counts.get(repository.language) ?? 0) + 1);
-    }
+  for (const repository of value.map(parseRepository)) {
+    if (!isEligibleRepository(repository, owner) || !repository.language?.trim()) continue;
+    counts.set(repository.language, (counts.get(repository.language) ?? 0) + 1);
   }
 
   const languages = [...counts.entries()].sort(
@@ -163,17 +155,11 @@ export function renderRepositoryLanguages(value: unknown, owner: string): string
       (leftLanguage < rightLanguage ? -1 : leftLanguage > rightLanguage ? 1 : 0),
   );
 
-  if (languages.length === 0) return "_No language metadata available._";
-
-  return languages
-    .map(
-      ([language, count]) =>
-        `- ${escapeMarkdownText(language)} — ${count} ${count === 1 ? "repository" : "repositories"}`,
-    )
-    .join("\n");
+  if (languages.length === 0) return "_No public repository languages found._";
+  return languages.map(([language]) => renderTechnologyBadge(language)).join(" ");
 }
 
-export function replaceFeaturedRepositories(
+export function replaceTechnologyBadges(
   readme: string,
   generated: string,
 ): { content: string; changed: boolean } {
@@ -183,7 +169,7 @@ export function replaceFeaturedRepositories(
   const endIndex = readme.indexOf(END_MARKER);
 
   if (startCount !== 1 || endCount !== 1 || startIndex >= endIndex) {
-    throw new Error("README must contain exactly one featured repository marker pair.");
+    throw new Error("README must contain exactly one technology badge marker pair.");
   }
 
   const lineEnding = readme.includes("\r\n") ? "\r\n" : "\n";
@@ -235,18 +221,11 @@ async function fetchRepositories(): Promise<unknown[]> {
 
 export async function updateProfileReadme(): Promise<boolean> {
   const repositories = await fetchRepositories();
-  const selected = selectFeaturedRepositories(repositories, "Vendetta0462");
   const readme = await fs.readFile(README_PATH, "utf8");
-  const generated = [
-    "### Languages represented in my public repositories",
-    "",
-    renderRepositoryLanguages(repositories, "Vendetta0462"),
-    "",
-    "### Selected projects",
-    "",
-    renderFeaturedRepositories(selected),
-  ].join("\n");
-  const updated = replaceFeaturedRepositories(readme, generated);
+  const updated = replaceTechnologyBadges(
+    readme,
+    renderTechnologyBadges(repositories, "Vendetta0462"),
+  );
 
   if (updated.changed) await fs.writeFile(README_PATH, updated.content, "utf8");
   return updated.changed;
@@ -256,7 +235,7 @@ async function main(): Promise<void> {
   try {
     const changed = await updateProfileReadme();
     console.log(
-      changed ? "Updated featured repositories in README.md." : "README.md is up to date.",
+      changed ? "Updated technology badges in README.md." : "README.md is up to date.",
     );
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));

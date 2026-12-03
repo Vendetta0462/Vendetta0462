@@ -1,62 +1,20 @@
-# Nicolas Mantilla Molina
+# 👋 Nicolas Mantilla Molina
 
-**Computational and Theoretical Nuclear Physics | B.Sc. in Physics, Cum Laude**
+![Animated headline cycling through nuclear physics, scientific computing, and open science.](https://readme-typing-svg.demolab.com/?font=Fira+Code&size=22&duration=3000&pause=900&color=B8A1FF&center=true&vCenter=true&width=600&height=50&lines=Computational+Nuclear+Physics;Scientific+Computing+%26+HPC;Open+Science+%26+Outreach)
 
-I am a theoretical and computational nuclear physicist from Colombia, and a
-former MITACS Globalink Scholar at TRIUMF and the University of British
-Columbia. My work spans nuclear many-body theory, relativistic nuclear
-astrophysics, and scientific computing.
+⚛️ VS-IMSRG · RMF/TOV · scientific computing
 
-## Research and technical focus
+### 🛠️ Languages & tools
 
-- **Nuclear many-body physics:** ab-initio VS-IMSRG calculations and
-  double-beta decay.
-- **Nuclear astrophysics:** relativistic mean-field (RMF) models, dense nuclear
-  matter, and Tolman-Oppenheimer-Volkoff (TOV) equations.
-- **Scientific computing:** C++ and Python, including computations on
-  high-performance computing clusters.
-- **Citizen science:** environmental telemetry, open-source sensors, and
-  physics outreach.
+<!-- technology-badges:start -->
 
-## Selected public work
+[![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/) [![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/) [![Fortran](https://img.shields.io/badge/Fortran-734F96?style=for-the-badge&logo=fortran&logoColor=white)](https://fortran-lang.org/) [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML) [![Mathematica](https://img.shields.io/badge/Mathematica-DD1100?style=for-the-badge&logo=wolframmathematica&logoColor=white)](https://www.wolfram.com/mathematica/) [![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 
-The project list and language summary below are refreshed from public GitHub
-repository metadata. Projects are limited to original, non-archived public
-repositories and ranked by stars, forks, and recent activity. Language counts
-reflect GitHub's primary-language label for each repository; they are not a
-measure of proficiency.
+<!-- technology-badges:end -->
 
-<!-- featured-repositories:start -->
+### 📫 Find me
 
-### Languages represented in my public repositories
-
-- Jupyter Notebook — 8 repositories
-- C\+\+ — 2 repositories
-- Fortran — 1 repository
-- HTML — 1 repository
-- Mathematica — 1 repository
-- Python — 1 repository
-
-### Selected projects
-
-- [LaboratoriosFisica](https://github.com/Vendetta0462/LaboratoriosFisica) — Repositorio para alojar los archivos relacionados al curso de Laboratorio de Física 1
-  1 star · 0 forks · Jupyter Notebook · Updated 2023-02-01
-- [PM\-Distribution\-Project](https://github.com/Vendetta0462/PM-Distribution-Project) — Description not provided.
-  0 stars · 1 fork · Jupyter Notebook · Updated 2024-09-05
-- [CalculosSimulaciones](https://github.com/Vendetta0462/CalculosSimulaciones) — Compendio de códigos con cálculos y simulaciones realizados con diversos fines
-  0 stars · 0 forks · Jupyter Notebook · Updated 2026-11-25
-- [HidroLab2D](https://github.com/Vendetta0462/HidroLab2D) — Laboratorio virtual para el estudio de la inestabilidad de Plateau\-Rayleigh mediante simulaciones numéricas y una interfaz gráfica interactiva\.
-  0 stars · 0 forks · Fortran · Updated 2026-05-23
-
-<!-- featured-repositories:end -->
-
-## Find me
-
-- [Personal academic website](https://nicolasmantillamolina.vercel.app)
-- [GitHub profile and contribution activity](https://github.com/Vendetta0462?tab=overview)
-- [Google Scholar](https://scholar.google.com/citations?user=wGWg3NoAAAAJ&hl=en&oi=ao)
-- [ORCID](https://orcid.org/0000-0003-0757-8801)
-- [LinkedIn](https://www.linkedin.com/in/nicolasm63/)
-
-For contact details and my current research background, see the [personal
-website](https://nicolasmantillamolina.vercel.app).
+[![Personal site](https://img.shields.io/badge/Personal%20site-7F5AF0?style=for-the-badge)](https://nicolasmantillamolina.vercel.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nicolasm63/)
+[![Google Scholar](https://img.shields.io/badge/Google%20Scholar-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=wGWg3NoAAAAJ&hl=en&oi=ao)
+[![ORCID](https://img.shields.io/badge/ORCID-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0000-0003-0757-8801)

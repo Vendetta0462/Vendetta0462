@@ -8,51 +8,46 @@
 Replace the site-setup instructions currently displayed as the GitHub profile
 README with a profile-specific introduction for Nicolas Mantilla Molina. Retain
 the current website and archive maintenance documentation in `README-site.md`.
-The profile README should quickly communicate research and technical interests,
-show verified technologies and GitHub activity, and automatically highlight
-relevant public projects without claiming unsupported accomplishments.
+The profile README should communicate research focus at a glance using very
+little text, an animated headline, and clickable technology/contact badges. Do
+not include a life-history bio, selected-project list, or GitHub profile link.
 
 ## User and Success
 
-The audience is prospective research collaborators, graduate admissions
-committees, and technical peers visiting the GitHub profile. Success means they
-can identify the author's research/technical focus, find selected repositories,
-and navigate to the personal site and academic/professional profiles without
-mistaking the repository's site-maintenance documentation for a personal
-profile.
+The audience is prospective collaborators and technical peers. Success means
+they can recognize the author's nuclear-physics/computing focus, scan technology
+badges quickly, and open the personal site or academic/professional profiles.
 
 ## Requirements
 
 1. Rename the current `README.md` content to `README-site.md` without losing its
    commands, archive guidance, CV instructions, or privacy notes.
 2. Create a new root `README.md` suitable for GitHub profile rendering, with:
-   - a concise identity and research/technical introduction;
-   - verified technologies, grouped by domain and grounded in the archive and
-     public repositories;
-   - native GitHub links and repository metadata wherever those meet the need;
-   - a generated summary of primary languages represented in eligible public
-     repositories;
-   - supplementary external widgets only when a reliable provider adds
-     information GitHub cannot render natively;
-   - useful links to the personal site and academic/professional profiles.
-3. Automatically select a small, bounded set of featured repositories using
-   public GitHub repository metadata. Exclude private repositories, forks,
-   archived repositories, and the profile repository itself. Prefer repositories
-   with stronger community signals (stars/forks), then more recent activity as a
-   tie-breaker. Do not invent or hardcode private project details.
-4. Keep generated content inside explicit README markers so hand-written profile
-   sections are preserved during updates. Updating unchanged content must not
-   create a commit.
-5. Automate refreshes with a scheduled and manually triggerable GitHub Actions
+   - a single-line research/technical focus instead of a career narrative;
+   - an animated headline with meaningful alternative text;
+   - generated, clickable badges for primary languages found in eligible public
+     repositories, with safe fallback badges for new languages;
+   - clickable badges for the personal site, LinkedIn, Google Scholar, and
+     ORCID, without a GitHub link;
+   - no selected-project list or activity-stats card.
+3. Use only public, original, non-archived repositories when deriving technology
+   badges. Omit private repositories, forks, archived repositories, and the
+   profile repository itself.
+4. Keep generated badges inside explicit README markers so authored profile
+   sections are preserved. Updating unchanged badges must not create a commit.
+5. Automate badge refreshes with a scheduled and manually triggerable GitHub Actions
    workflow using the repository's built-in `GITHUB_TOKEN` with minimum required
    permissions. Do not add a personal access token or other secret.
-6. External widgets are supplementary: the profile must remain useful if any
-   third-party image service is unavailable. Their use must not disclose
-   non-public information.
+6. External badge/animation images are decorative; the text, links, and
+   alternative text must remain useful if a third-party image service is
+   unavailable.
 
 ## Tech Stack
 
 - GitHub profile README: Markdown rendered by GitHub.
+- Technology badges: Shields.io static badges generated from public GitHub
+  repository metadata.
+- Animated headline: readme-typing-svg with descriptive alternative text.
 - Repository metadata: GitHub's public REST API, queried by a small Node.js
   script using built-in `fetch`.
 - Automation: GitHub Actions, scheduled and `workflow_dispatch`.
@@ -67,13 +62,13 @@ profile.
 
 ## Project Structure
 
-- `README.md` — GitHub profile presentation and generated repository section.
+- `README.md` — concise profile, animation, technology badges, and contact links.
 - `README-site.md` — existing site and archive maintainer documentation.
-- `scripts/update-profile-readme.mjs` — fetch eligible public repositories,
-  rank them, and update only the marked README section.
+- `scripts/update-profile-readme.ts` — fetch public repository metadata and
+  update only the marked technology-badge section.
 - `.github/workflows/update-profile-readme.yml` — scheduled/manual refresh.
-- `tests/profile-readme.test.ts` — selection, marker preservation, and
-  unchanged-output tests.
+- `tests/profile-readme.test.ts` — eligibility, badge rendering, marker
+  preservation, and unchanged-output tests.
 
 The exact script extension may follow existing project conventions if a
 TypeScript implementation provides a simpler testable integration with Vitest.
@@ -81,22 +76,21 @@ TypeScript implementation provides a simpler testable integration with Vitest.
 ## Code Style
 
 Follow the repository's Prettier, ESLint, TypeScript, and Vitest conventions.
-Repository selection must be deterministic for a fixed API response, and the
-generated Markdown should remain readable in a plain text editor.
+Badge selection must be deterministic for a fixed API response. Encode all
+metadata-derived badge labels, and keep the README readable when images fail.
 
 ```markdown
-<!-- featured-repositories:start -->
+<!-- technology-badges:start -->
 <!-- Generated from public GitHub repository metadata. Do not edit this block. -->
 
 ...
-<!-- featured-repositories:end -->
+<!-- technology-badges:end -->
 ```
 
 ## Testing Strategy
 
-- Unit tests use fixture repository metadata to verify eligibility, ranking,
-  deterministic ordering, the language summary, and the maximum number of
-  featured projects.
+- Unit tests use fixture metadata to verify eligibility, deterministic language
+  badges, safe fallback labels, and marker behavior.
 - README update tests verify that content outside the marker block is preserved,
   malformed/missing markers fail explicitly, and identical generated content is
   reported as unchanged.
@@ -123,23 +117,26 @@ No live GitHub API calls are required for tests.
 - The root `README.md` reads as a GitHub profile, not as website setup
   documentation.
 - All original setup guidance remains available in `README-site.md`.
-- The generated featured-project block contains only eligible public original
-  repositories, follows the documented ranking, summarizes only eligible
-  repository languages, and is stable for the same input data.
+- The generated technology badges represent only eligible public original
+  repositories and are stable for the same input data.
 - The scheduled and manual workflow updates the block only when its content
   changes and uses no long-lived credential.
-- Profile content remains useful when external widgets are unavailable.
+- The concise profile has an animated headline, linked technology/contact
+  badges, no selected projects or GitHub self-link, and meaningful fallbacks
+  when images are unavailable.
 - Focused tests, lint, type-check, full tests, and the static site build pass.
 
 ## External Widget Decision
 
-No third-party stats widget is included. The upstream
+No third-party activity-stats widget is included. The upstream
 [GitHub Readme Stats project](https://github.com/anuraghazra/github-readme-stats)
 states that it is no longer maintained and that its public Vercel instance is
-best-effort and can be unreliable. The profile instead uses GitHub's native
-activity view and generated summaries from public repository metadata.
+best-effort and can be unreliable. In response to the user's request for more
+motion and button-style links, the profile does use Shields.io technology/contact
+badges and a readme-typing-svg animated headline. All important content remains
+available as alt text or Markdown links.
 
 ## Open Questions
 
-- The initial featured-project count defaults to four; adjust after the user
-  reviews the profile on GitHub if it feels too long or too sparse.
+- Review the compact design on GitHub after publication and adjust badge order
+  or animation width if needed.

@@ -32,13 +32,12 @@ The phone number is intentionally not stored in tracked files. To include it in 
 
 ## GitHub profile README
 
-The root `README.md` is the GitHub profile presentation. Refresh the generated
-public repository and language summaries locally with `npm run profile:readme`.
-The weekly GitHub Actions workflow can also be started manually. It uses public
-repository metadata and the repository's built-in `GITHUB_TOKEN` only when it
-needs to commit an update; it does not require a personal access token.
+The root `README.md` is the GitHub profile presentation. Refresh its generated
+technology badges locally with `npm run profile:readme`. The weekly GitHub
+Actions workflow can also be started manually. It uses public repository
+metadata and the repository's built-in `GITHUB_TOKEN` only when it needs to
+commit an update; it does not require a personal access token.
 
-Project selection excludes private, forked, and archived repositories. The
-language summary counts GitHub's primary-language label once per eligible
-repository and is not a measure of proficiency. External stats widgets are
-intentionally omitted; the profile links to GitHub's native activity view.
+Badges reflect primary languages in original, non-archived public repositories.
+The profile uses an animated typing SVG and clickable technology/contact
+badges, but no external activity-stats card or selected-project list.
