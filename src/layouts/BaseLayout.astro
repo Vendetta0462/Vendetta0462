@@ -60,6 +60,29 @@ const alternatePath = localizedPath(pathname, locale === "en" ? "es" : "en");
         document.documentElement.classList.add("dark");
       }
     </script>
+    <script is:inline define:vars={{ currentLocale: locale, alternatePath }}>
+      (() => {
+        try {
+          const storageKey = "locale";
+          const savedLocale = localStorage.getItem(storageKey);
+          if (savedLocale === "en" || savedLocale === "es") return;
+          const browserLangs =
+            Array.isArray(navigator.languages) && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || ""];
+          const primaryLang = String(browserLangs[0] || "").toLowerCase();
+          const detectedLocale = primaryLang.startsWith("es") ? "es" : "en";
+          localStorage.setItem(storageKey, currentLocale === "es" ? "es" : detectedLocale);
+          if (currentLocale === "en" && detectedLocale === "es") {
+            window.location.replace(
+              `${alternatePath}${window.location.search}${window.location.hash}`,
+            );
+          }
+        } catch {
+          // Ignore storage errors when localStorage is unavailable.
+        }
+      })();
+    </script>
     <script
       type="application/ld+json"
       set:html={JSON.stringify(buildPersonJsonLd(archive, locale))}
@@ -89,6 +112,18 @@ const alternatePath = localizedPath(pathname, locale === "en" ? "es" : "en");
       document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
         const dark = document.documentElement.classList.toggle("dark");
         localStorage.setItem("theme", dark ? "dark" : "light");
+      });
+      document.querySelectorAll("[data-locale-switch]").forEach((el) => {
+        el.addEventListener("click", () => {
+          try {
+            const nextLocale = el.getAttribute("data-locale-switch");
+            if (nextLocale === "en" || nextLocale === "es") {
+              localStorage.setItem("locale", nextLocale);
+            }
+          } catch {
+            // Ignore storage errors when localStorage is unavailable.
+          }
+        });
       });
     </script>
   </body>

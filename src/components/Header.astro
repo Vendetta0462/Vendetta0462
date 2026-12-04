@@ -52,6 +52,8 @@ const links = [
       <a
         class="rounded border border-[var(--border-subtle)] px-2.5 py-1.5 font-mono text-xs font-medium hover:border-[var(--accent-link)]"
         href={localizedPath(pathname, locale === "en" ? "es" : "en")}
+        aria-label={labels.language}
+        data-locale-switch={locale === "en" ? "es" : "en"}
       >
         {locale === "en" ? "ES" : "EN"}
       </a>
