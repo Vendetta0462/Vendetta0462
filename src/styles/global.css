@@ -26,6 +26,10 @@
     --text-muted: #67568a;
     --accent-primary: #4c1d95;
     --accent-link: #6d28d9;
+    --logo-ink: #0b0816;
+    --logo-accent-primary: #7c3aed;
+    --logo-accent-secondary: #6d28d9;
+    --logo-accent-tertiary: #4c1d95;
   }
 
   .dark {
@@ -38,6 +42,10 @@
     --text-muted: #a697c7;
     --accent-primary: #d8b4fe;
     --accent-link: #c084fc;
+    --logo-ink: #f8f7ff;
+    --logo-accent-primary: #e2c6ff;
+    --logo-accent-secondary: #a78bfa;
+    --logo-accent-tertiary: #7c3aed;
   }
 
   html {

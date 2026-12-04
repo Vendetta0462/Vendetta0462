@@ -16,18 +16,21 @@ interface Props {
   pathname: string;
   title: string;
   description: string;
+  showSidebar?: boolean;
 }
 
-const { archive, locale, pathname, title, description } = Astro.props;
+const { archive, locale, pathname, title, description, showSidebar = true } = Astro.props;
 const labels = getUi(locale);
 const alternatePath = localizedPath(pathname, locale === "en" ? "es" : "en");
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="description" content={description} />
     <meta name="author" content={archive.profile.fullName} />
     <link rel="canonical" href={siteUrl(pathname)} />
@@ -51,9 +54,11 @@ const alternatePath = localizedPath(pathname, locale === "en" ? "es" : "en");
     <title>{title}</title>
     <script is:inline>
       const saved = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      if (saved === "dark" || (!saved && prefersDark))
+      if (saved === "light") {
+        document.documentElement.classList.remove("dark");
+      } else {
         document.documentElement.classList.add("dark");
+      }
     </script>
     <script
       type="application/ld+json"
@@ -66,8 +71,13 @@ const alternatePath = localizedPath(pathname, locale === "en" ? "es" : "en");
   </head>
   <body>
     <Header locale={locale} labels={labels} pathname={pathname} />
-    <div class="mx-auto grid w-full max-w-6xl gap-8 px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-12 lg:px-10 lg:pt-10">
-      <IdentitySidebar archive={archive} locale={locale} labels={labels} />
+    <div
+      class:list={[
+        "mx-auto w-full max-w-6xl px-5 pb-20 pt-8 sm:px-8 lg:px-10 lg:pt-10",
+        showSidebar && "grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-12",
+      ]}
+    >
+      {showSidebar && <IdentitySidebar archive={archive} locale={locale} labels={labels} />}
       <main class="min-w-0">
         <slot />
       </main>

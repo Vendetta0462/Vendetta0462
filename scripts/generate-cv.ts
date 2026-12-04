@@ -169,7 +169,9 @@ export function generateLatex(archive: MasterArchive, preset: CvPreset): string 
 {\\Huge\\bfseries\\color{primary} ${escapeLatex(profile.fullName)}}\\\\[3pt]
 {\\large\\bfseries ${text(profile.cvSubtitle, locale)}}\\\\[5pt]
 \\color{darkgray}
-${escapeLatex(text(profile.location, locale))} \\(\\cdot\\) ${headerParts.join(" \\(\\cdot\\) ")}\\\\[2pt]
+${headerParts.join(" \\(\\cdot\\) ")}\\\\[2pt]
+\\href{${escapeLatex(profile.links.orcid)}}{ORCID: ${escapeLatex(profile.links.orcidId)}} \\(\\cdot\\)
+\\href{${escapeLatex(profile.links.scholar)}}{Google Scholar} \\(\\cdot\\)
 \\href{${escapeLatex(profile.links.github)}}{GitHub: ${escapeLatex(profile.links.githubHandle)}} \\(\\cdot\\)
 \\href{${escapeLatex(profile.links.linkedin)}}{LinkedIn: ${escapeLatex(profile.links.linkedinHandle)}}
 \\end{center}

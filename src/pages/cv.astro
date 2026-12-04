@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ProfileLinkButtons from "../components/ProfileLinkButtons.astro";
 import { filterForSite, loadArchive } from "../lib/archive";
 import { getUi } from "../i18n/ui";
 import { Image } from "astro:assets";
@@ -17,16 +18,26 @@ const profile = archive.profile;
   pathname="/cv"
   title={`CV · ${profile.fullName}`}
   description={labels.cvIntro}
+  showSidebar={false}
 >
-  <div class="no-print flex flex-wrap justify-between gap-4 border-b border-[var(--border-subtle)] py-5">
+  <div class="no-print flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] py-5">
     <p class="eyebrow">{labels.cvIntro}</p>
-    <div class="flex gap-4">
-      <a class="button-primary" href="/files/Nicolas_Mantilla_Molina_CV.pdf">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <a class="button-primary text-sm" href="/files/Nicolas_Mantilla_Molina_CV.pdf">
         {labels.downloadCv}
       </a>
-      <button class="button-secondary" type="button" onclick="window.print()">
+      <button
+        class="button-secondary cursor-pointer text-sm"
+        type="button"
+        onclick="window.print()"
+      >
         {labels.printCv}
       </button>
+      <span
+        class="hidden h-6 w-px bg-[var(--border-subtle)] sm:inline-block"
+        aria-hidden="true"
+      ></span>
+      <ProfileLinkButtons links={profile.links} ariaLabel={labels.links} />
     </div>
   </div>
   <header class="grid items-center gap-6 border-b border-[var(--border-subtle)] py-10 sm:grid-cols-[1fr_auto]">
