@@ -19,6 +19,7 @@ export const ui = {
     methods: "Methods",
     viewAll: "View all",
     contact: "Contact",
+    contactAndLinks: "Contact & links",
     links: "Links",
     archiveNote: "A living archive of research, teaching, and scientific outreach.",
     researchIntro:
@@ -58,6 +59,7 @@ export const ui = {
     methods: "Métodos",
     viewAll: "Ver todo",
     contact: "Contacto",
+    contactAndLinks: "Contacto y enlaces",
     links: "Enlaces",
     archiveNote: "Un archivo vivo de investigación, docencia y divulgación científica.",
     researchIntro:

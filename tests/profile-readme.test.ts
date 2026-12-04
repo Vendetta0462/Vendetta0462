@@ -1,9 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-  renderTechnologyBadges,
-  replaceTechnologyBadges,
-} from "../scripts/update-profile-readme";
+import { renderTechnologyBadges, replaceTechnologyBadges } from "../scripts/update-profile-readme";
 
 function repository(
   name: string,

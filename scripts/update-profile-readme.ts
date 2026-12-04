@@ -129,9 +129,7 @@ function renderTechnologyBadge(language: string): string {
   const technology = TECHNOLOGY_BADGES[language];
   const label = technology?.label ?? language;
   const color = technology?.color ?? "6E7781";
-  const logo = technology?.logo
-    ? `&logo=${technology.logo}&logoColor=white`
-    : "";
+  const logo = technology?.logo ? `&logo=${technology.logo}&logoColor=white` : "";
   const image = `https://img.shields.io/badge/${encodeURIComponent(label)}-${color}?style=for-the-badge${logo}`;
   const markdownImage = `![${escapeMarkdownText(label)}](${image})`;
 
@@ -234,9 +232,7 @@ export async function updateProfileReadme(): Promise<boolean> {
 async function main(): Promise<void> {
   try {
     const changed = await updateProfileReadme();
-    console.log(
-      changed ? "Updated technology badges in README.md." : "README.md is up to date.",
-    );
+    console.log(changed ? "Updated technology badges in README.md." : "README.md is up to date.");
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

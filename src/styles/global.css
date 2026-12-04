@@ -4,40 +4,40 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-serif: "Newsreader", "Source Serif 4", Georgia, serif;
-  --font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", "Newsreader", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy-950: #09142b;
-  --color-navy-900: #0f2043;
-  --color-navy-800: #183266;
-  --color-accent: #1d4ed8;
-  --color-accent-light: #60a5fa;
+  --color-plum-950: #0d0917;
+  --color-plum-900: #151026;
+  --color-plum-800: #1f1738;
+  --color-accent: #6d28d9;
+  --color-accent-light: #c084fc;
 }
 
 @layer base {
   :root {
-    --bg-page: #f8fafc;
+    --bg-page: #faf8ff;
     --bg-surface: #ffffff;
-    --bg-subtle: #f1f5f9;
-    --border-subtle: #e2e8f0;
-    --text-primary: #0f172a;
-    --text-secondary: #334155;
-    --text-muted: #64748b;
-    --accent-primary: #0f2043;
-    --accent-link: #1d4ed8;
+    --bg-subtle: #f1ecfa;
+    --border-subtle: #dfd5f2;
+    --text-primary: #1a112b;
+    --text-secondary: #3b2d59;
+    --text-muted: #67568a;
+    --accent-primary: #4c1d95;
+    --accent-link: #6d28d9;
   }
 
   .dark {
-    --bg-page: #080d1a;
-    --bg-surface: #0f172a;
-    --bg-subtle: #162036;
-    --border-subtle: #1e293b;
-    --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --accent-primary: #93c5fd;
-    --accent-link: #60a5fa;
+    --bg-page: #0d0917;
+    --bg-surface: #151026;
+    --bg-subtle: #1f1738;
+    --border-subtle: #312554;
+    --text-primary: #f4f0fc;
+    --text-secondary: #d6cceb;
+    --text-muted: #a697c7;
+    --accent-primary: #d8b4fe;
+    --accent-link: #c084fc;
   }
 
   html {
@@ -115,7 +115,7 @@
 
 .button-primary:hover {
   background: var(--accent-link);
-  color: white;
+  color: var(--bg-page);
 }
 
 .button-secondary {
