@@ -44,6 +44,39 @@ export function publicPreset(): CvPreset {
   return loadCvPreset("cv/presets/public.yaml");
 }
 
+export function resolvePresetTargets(preset: CvPreset, langOverride?: Locale): CvPreset[] {
+  if (langOverride) {
+    const localizedOutput = preset.outputs?.[langOverride];
+    return [
+      {
+        ...preset,
+        lang: langOverride,
+        outputTexPath: localizedOutput?.outputTexPath ?? preset.outputTexPath,
+        outputPdfPath: localizedOutput?.outputPdfPath ?? preset.outputPdfPath,
+      },
+    ];
+  }
+
+  if (preset.outputs) {
+    const locales: Locale[] = ["en", "es"];
+    const targets: CvPreset[] = [];
+    for (const locale of locales) {
+      const output = preset.outputs[locale];
+      if (output) {
+        targets.push({
+          ...preset,
+          lang: locale,
+          outputTexPath: output.outputTexPath,
+          outputPdfPath: output.outputPdfPath,
+        });
+      }
+    }
+    if (targets.length > 0) return targets;
+  }
+
+  return [preset];
+}
+
 export function generateLatex(archive: MasterArchive, preset: CvPreset): string {
   const locale = preset.lang;
   const profile = archive.profile;
@@ -93,7 +126,7 @@ export function generateLatex(archive: MasterArchive, preset: CvPreset): string 
       `\\textbf{${escapeLatex(item.institution)} (${escapeLatex(item.period)})} \\hfill ${location}\\\\`,
       `\\textit{${degree}} \\hfill ${text(item.graduated, locale)}`,
       itemize([
-        `\\textbf{${locale === "es" ? "Distinción académica" : "Academic distinction"}:} ${escapeLatex(honorsText)}; GPA: \\textbf{${escapeLatex(item.gpa)}} (${rank}).`,
+        `\\textbf{${locale === "es" ? "Distinción académica" : "Academic distinction"}:} ${escapeLatex(honorsText)}; ${locale === "es" ? "Promedio" : "GPA"}: \\textbf{${escapeLatex(item.gpa)}} (${rank}).`,
         `\\textbf{${locale === "es" ? "Tesis de pregrado" : "Undergraduate thesis"}:} ${thesis}.`,
         ...(coursework
           ? [
@@ -128,7 +161,7 @@ export function generateLatex(archive: MasterArchive, preset: CvPreset): string 
       String(item.year),
     ].join(", ");
     const url = item.url
-      ? ` \\href{${escapeLatex(item.url)}}{${escapeLatex(item.doi ?? item.arxivId ?? "Link")}}`
+      ? ` \\href{${escapeLatex(item.url)}}{${escapeLatex(item.doi ?? item.arxivId ?? (locale === "es" ? "Enlace" : "Link"))}}`
       : "";
     return `${details}${url}.`;
   });
@@ -217,11 +250,16 @@ export function generatePublicPdf(texPath: string, pdfPath: string): void {
   if (result.status !== 0) {
     throw new Error(`pdflatex failed:\n${result.stdout}\n${result.stderr}`);
   }
-  const compiledName = path.basename(texPath, ".tex") + ".pdf";
+  const baseName = path.basename(texPath, ".tex");
+  const compiledName = `${baseName}.pdf`;
   const compiledPdf = path.join(absolutePdfDir, compiledName);
   const requestedPdf = path.resolve(pdfPath);
   if (compiledPdf !== requestedPdf && fs.existsSync(compiledPdf)) {
     fs.renameSync(compiledPdf, requestedPdf);
+  }
+  for (const ext of [".aux", ".log", ".out", ".fls", ".fdb_latexmk"]) {
+    const auxFile = path.join(absolutePdfDir, `${baseName}${ext}`);
+    if (fs.existsSync(auxFile)) fs.unlinkSync(auxFile);
   }
 }
 
@@ -235,22 +273,28 @@ function main(): void {
   const rawLangArg = langArgIndex >= 0 ? process.argv[langArgIndex + 1] : undefined;
   const langArg: Locale | undefined =
     rawLangArg === "en" || rawLangArg === "es" ? rawLangArg : undefined;
+  const texOnly = process.argv.includes("--tex-only");
 
-  let preset: CvPreset = loadCvPreset(presetPath);
-  if (langArg) preset = { ...preset, lang: langArg };
-  const archive = loadArchive();
-  const tex = generateLatex(archive, preset);
-  const texPath = path.resolve(preset.outputTexPath);
-  fs.mkdirSync(path.dirname(texPath), { recursive: true });
-  fs.writeFileSync(texPath, tex, "utf8");
-
-  if (preset.includePhone && preset.id === "public") {
+  const basePreset = loadCvPreset(presetPath);
+  if (basePreset.includePhone && basePreset.id === "public") {
     throw new Error("Public preset must never include a phone number.");
   }
 
-  generatePublicPdf(texPath, path.resolve(preset.outputPdfPath));
-  console.log(`Generated ${preset.outputTexPath}`);
-  console.log(`Generated ${preset.outputPdfPath}`);
+  const archive = loadArchive();
+  const targets = resolvePresetTargets(basePreset, langArg);
+
+  for (const target of targets) {
+    const tex = generateLatex(archive, target);
+    const texPath = path.resolve(target.outputTexPath);
+    fs.mkdirSync(path.dirname(texPath), { recursive: true });
+    fs.writeFileSync(texPath, tex, "utf8");
+    console.log(`Generated ${target.outputTexPath}`);
+
+    if (!texOnly) {
+      generatePublicPdf(texPath, path.resolve(target.outputPdfPath));
+      console.log(`Generated ${target.outputPdfPath}`);
+    }
+  }
 }
 
 const entry = process.argv[1] ? path.resolve(process.argv[1]) : "";

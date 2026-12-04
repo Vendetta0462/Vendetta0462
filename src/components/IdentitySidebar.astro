@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import portrait from "../assets/portrait.jpg";
 import { localize, type MasterArchive } from "../lib/archive";
 import type { Locale } from "../lib/text";
-import type { getUi } from "../i18n/ui";
+import { cvPdfPath, type getUi } from "../i18n/ui";
 
 interface Props {
   archive: MasterArchive;
@@ -74,10 +74,7 @@ const profileLinks = [
           </a>
         ))}
       </div>
-      <a
-        class="button-primary w-full justify-center text-xs font-medium"
-        href="/files/Nicolas_Mantilla_Molina_CV.pdf"
-      >
+      <a class="button-primary w-full justify-center text-xs font-medium" href={cvPdfPath(locale)}>
         {labels.downloadCv}
       </a>
     </div>
@@ -116,12 +113,8 @@ const profileLinks = [
       </div>
     </div>
 
-    <a
-      class="button-primary w-full justify-center text-xs font-medium"
-      href="/files/Nicolas_Mantilla_Molina_CV.pdf"
-    >
+    <a class="button-primary w-full justify-center text-xs font-medium" href={cvPdfPath(locale)}>
       {labels.downloadCv}
     </a>
   </div>
 </aside>
-

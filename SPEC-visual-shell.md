@@ -72,4 +72,3 @@ scrolling back to the footer.
   contact/profile links.
 - `npm run check`, `npm run lint`, `npm test`, and `npm run build` pass, and
   rendered pages are visually verified in desktop and mobile viewports.
-

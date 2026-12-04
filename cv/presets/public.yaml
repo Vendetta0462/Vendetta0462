@@ -8,3 +8,10 @@ selectedEmails:
 excludeIds: []
 outputTexPath: cv/generated/Nicolas_Mantilla_Molina_CV.tex
 outputPdfPath: public/files/Nicolas_Mantilla_Molina_CV.pdf
+outputs:
+  en:
+    outputTexPath: cv/generated/Nicolas_Mantilla_Molina_CV.tex
+    outputPdfPath: public/files/Nicolas_Mantilla_Molina_CV.pdf
+  es:
+    outputTexPath: cv/generated/Nicolas_Mantilla_Molina_CV_ES.tex
+    outputPdfPath: public/files/Nicolas_Mantilla_Molina_CV_ES.pdf

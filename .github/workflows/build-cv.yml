@@ -1,0 +1,70 @@
+name: Build public CV PDFs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "archive/data/**"
+      - "cv/presets/public.yaml"
+      - "cv/generated/Nicolas_Mantilla_Molina_CV*.tex"
+      - "scripts/generate-cv.ts"
+      - "src/lib/archive.ts"
+      - ".github/workflows/build-cv.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-cv-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-cv:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install minimal TeX Live packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended
+      - name: Generate EN and ES public CV TeX and PDFs
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --pretty=%ct)"
+          export FORCE_SOURCE_DATE=1
+          npm run cv:build
+      - name: Commit updated CV files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=(
+            cv/generated/Nicolas_Mantilla_Molina_CV.tex
+            cv/generated/Nicolas_Mantilla_Molina_CV_ES.tex
+            public/files/Nicolas_Mantilla_Molina_CV.pdf
+            public/files/Nicolas_Mantilla_Molina_CV_ES.pdf
+          )
+          if git diff --quiet -- "${files[@]}" && [ -z "$(git ls-files --others --exclude-standard -- "${files[@]}")" ]; then
+            echo "Public CV TeX and PDFs are already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "${files[@]}"
+          git commit -m "docs: rebuild public EN and ES CV PDFs"
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth_header" push origin "HEAD:${GITHUB_REF_NAME}"

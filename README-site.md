@@ -9,7 +9,7 @@ This repository contains the Astro 5 bilingual academic site and the master care
 - `npm run lint` — run ESLint and Prettier checks.
 - `npm test` — run the Vitest suite.
 - `npm run build` — generate the static production site in `dist/`.
-- `npm run cv:build` — generate and compile the public English CV.
+- `npm run cv:build` — generate and compile both English and Spanish public CVs (also automated on `main` via `.github/workflows/build-cv.yml`).
 - `npx tsx scripts/generate-cv.ts --preset cv/presets/example-tailored.yaml --lang en`
 - `npx tsx scripts/generate-cv.ts --preset cv/presets/example-tailored.yaml --lang es`
 

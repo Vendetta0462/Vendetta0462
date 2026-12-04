@@ -6,6 +6,7 @@ import {
   generateLatex,
   generatePublicPdf,
   publicPreset,
+  resolvePresetTargets,
 } from "../scripts/generate-cv";
 import { loadArchive, loadCvPreset } from "../src/lib/archive";
 
@@ -51,14 +52,17 @@ describe("CV generator", () => {
     );
   });
 
-  it("keeps the public generated TeX synchronized with the public preset", () => {
+  it("keeps the public generated TeX files (EN and ES) synchronized with the public preset", () => {
     const archive = loadArchive();
-    const preset = publicPreset();
-    const tex = generateLatex(archive, preset);
-    const generatedPath = path.resolve("cv/generated/Nicolas_Mantilla_Molina_CV.tex");
+    const targets = resolvePresetTargets(publicPreset());
 
-    expect(fs.existsSync(generatedPath)).toBe(true);
-    expect(fs.readFileSync(generatedPath, "utf8")).toBe(tex);
+    expect(targets.map((target) => target.lang)).toEqual(["en", "es"]);
+    for (const target of targets) {
+      const tex = generateLatex(archive, target);
+      const generatedPath = path.resolve(target.outputTexPath);
+      expect(fs.existsSync(generatedPath)).toBe(true);
+      expect(fs.readFileSync(generatedPath, "utf8")).toBe(tex);
+    }
   });
 
   it("can compile the public PDF when pdflatex is available", () => {

@@ -92,3 +92,9 @@ export function localizedPath(pathname: string, locale: Locale): string {
   const cleanPath = pathname === "/" ? "" : pathname.replace(/^\/es(?=\/|$)/, "");
   return locale === "es" ? `/es${cleanPath || "/"}` : cleanPath || "/";
 }
+
+export function cvPdfPath(locale: Locale): string {
+  return locale === "es"
+    ? "/files/Nicolas_Mantilla_Molina_CV_ES.pdf"
+    : "/files/Nicolas_Mantilla_Molina_CV.pdf";
+}

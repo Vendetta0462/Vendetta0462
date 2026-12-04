@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProfileLinkButtons from "../components/ProfileLinkButtons.astro";
 import { filterForSite, loadArchive } from "../lib/archive";
-import { getUi } from "../i18n/ui";
+import { cvPdfPath, getUi } from "../i18n/ui";
 import { Image } from "astro:assets";
 import portrait from "../assets/portrait.jpg";
 
@@ -23,7 +23,7 @@ const profile = archive.profile;
   <div class="no-print flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] py-5">
     <p class="eyebrow">{labels.cvIntro}</p>
     <div class="flex flex-wrap items-center gap-2.5">
-      <a class="button-primary text-sm" href="/files/Nicolas_Mantilla_Molina_CV.pdf">
+      <a class="button-primary text-sm" href={cvPdfPath(locale)}>
         {labels.downloadCv}
       </a>
       <button

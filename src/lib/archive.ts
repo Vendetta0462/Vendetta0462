@@ -183,6 +183,11 @@ export const SkillGroupSchema = z.object({
   showInCv: z.boolean().default(true),
 });
 
+const CvLocaleOutputSchema = z.object({
+  outputTexPath: z.string().min(1),
+  outputPdfPath: z.string().min(1),
+});
+
 export const CvPresetSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   lang: z.enum(["en", "es"]).default("en"),
@@ -194,6 +199,12 @@ export const CvPresetSchema = z.object({
   includeTags: z.array(z.string()).optional(),
   outputTexPath: z.string().min(1),
   outputPdfPath: z.string().min(1),
+  outputs: z
+    .object({
+      en: CvLocaleOutputSchema.optional(),
+      es: CvLocaleOutputSchema.optional(),
+    })
+    .optional(),
 });
 
 export type Profile = z.infer<typeof ProfileSchema>;

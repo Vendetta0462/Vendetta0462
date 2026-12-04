@@ -39,8 +39,8 @@ emails:
   - id: "uis"
     address: "nicolas2210707@correo.uis.edu.co"
     label:
-      en: "UIS Academic"
-      es: "Académico UIS"
+      en: "UIS"
+      es: "UIS"
     showOnSite: true
     showInCv: true
   - id: "ubc"
