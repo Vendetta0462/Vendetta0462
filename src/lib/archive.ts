@@ -177,6 +177,7 @@ const SkillEntrySchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: LocalizedTextSchema,
   detail: LocalizedTextSchema.optional(),
+  url: z.string().url().optional(),
   showOnSite: z.boolean().default(true),
   showInCv: z.boolean().default(true),
   tags: z.array(z.string()).default([]),
@@ -184,7 +185,7 @@ const SkillEntrySchema = z.object({
 
 export const SkillGroupSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
-  category: z.enum(["programming", "tools", "spoken"]),
+  category: z.enum(["programming", "tools", "ai", "spoken"]),
   title: LocalizedTextSchema,
   items: z.array(SkillEntrySchema).min(1),
   showOnSite: z.boolean().default(true),

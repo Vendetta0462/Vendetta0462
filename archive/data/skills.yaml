@@ -13,6 +13,7 @@
       detail:
         en: "NumPy, SciPy, Matplotlib, Pytest"
         es: "NumPy, SciPy, Matplotlib, Pytest"
+      url: "https://www.python.org/"
       showOnSite: true
       showInCv: true
       tags: ["computational", "data-science"]
@@ -20,6 +21,7 @@
       name:
         en: "C / C++"
         es: "C / C++"
+      url: "https://isocpp.org/"
       showOnSite: true
       showInCv: true
       tags: ["computational", "hpc"]
@@ -27,6 +29,7 @@
       name:
         en: "Rust"
         es: "Rust"
+      url: "https://www.rust-lang.org/"
       showOnSite: true
       showInCv: true
       tags: ["computational"]
@@ -34,6 +37,7 @@
       name:
         en: "Fortran"
         es: "Fortran"
+      url: "https://fortran-lang.org/"
       showOnSite: true
       showInCv: true
       tags: ["computational", "hpc"]
@@ -41,6 +45,7 @@
       name:
         en: "Bash / Shell Scripting"
         es: "Bash / Scripting en Shell"
+      url: "https://www.gnu.org/software/bash/"
       showOnSite: true
       showInCv: true
       tags: ["hpc"]
@@ -48,6 +53,7 @@
       name:
         en: "LaTeX"
         es: "LaTeX"
+      url: "https://www.latex-project.org/"
       showOnSite: true
       showInCv: true
       tags: ["academic"]
@@ -55,6 +61,7 @@
       name:
         en: "Mathematica"
         es: "Mathematica"
+      url: "https://www.wolfram.com/mathematica/"
       showOnSite: true
       showInCv: true
       tags: ["theory"]
@@ -62,6 +69,7 @@
       name:
         en: "Maxima"
         es: "Maxima"
+      url: "https://maxima.sourceforge.io/"
       showOnSite: true
       showInCv: true
       tags: ["theory"]
@@ -69,6 +77,7 @@
       name:
         en: "MATLAB"
         es: "MATLAB"
+      url: "https://www.mathworks.com/products/matlab.html"
       showOnSite: true
       showInCv: true
       tags: ["computational"]
@@ -85,6 +94,7 @@
       name:
         en: "Linux / Unix CLI"
         es: "Linux / CLI Unix"
+      url: "https://www.linux.org/"
       showOnSite: true
       showInCv: true
       tags: ["hpc"]
@@ -92,6 +102,7 @@
       name:
         en: "Slurm Workload Manager"
         es: "Gestor de Colas Slurm"
+      url: "https://slurm.schedmd.com/"
       showOnSite: true
       showInCv: true
       tags: ["hpc"]
@@ -99,13 +110,15 @@
       name:
         en: "Git / GitHub"
         es: "Git / GitHub"
+      url: "https://github.com/"
       showOnSite: true
       showInCv: true
       tags: ["computational"]
-    - id: "docker-conda"
+    - id: "conda"
       name:
-        en: "Docker / Conda"
-        es: "Docker / Conda"
+        en: "Conda"
+        es: "Conda"
+      url: "https://conda.org/"
       showOnSite: true
       showInCv: true
       tags: ["computational", "hpc"]
@@ -113,6 +126,7 @@
       name:
         en: "OpenMP"
         es: "OpenMP"
+      url: "https://www.openmp.org/"
       showOnSite: true
       showInCv: true
       tags: ["hpc"]
@@ -120,6 +134,7 @@
       name:
         en: "CUDA"
         es: "CUDA"
+      url: "https://developer.nvidia.com/cuda-toolkit"
       showOnSite: true
       showInCv: true
       tags: ["hpc"]
@@ -127,6 +142,7 @@
       name:
         en: "COMSOL"
         es: "COMSOL"
+      url: "https://www.comsol.com/"
       showOnSite: true
       showInCv: true
       tags: ["simulation"]
@@ -134,9 +150,83 @@
       name:
         en: "SWIFT"
         es: "SWIFT"
+      url: "https://swift.strw.leidenuniv.nl/"
       showOnSite: true
       showInCv: true
       tags: ["simulation", "astrophysics"]
+
+- id: "ai-tools"
+  category: "ai"
+  title:
+    en: "AI Tools"
+    es: "Herramientas de IA"
+  showOnSite: true
+  showInCv: true
+  items:
+    - id: "claude-code"
+      name:
+        en: "Claude Code"
+        es: "Claude Code"
+      url: "https://claude.com/product/claude-code"
+      showOnSite: true
+      showInCv: true
+      tags: ["ai", "developer-tools"]
+    - id: "chatgpt"
+      name:
+        en: "ChatGPT"
+        es: "ChatGPT"
+      url: "https://chatgpt.com/"
+      showOnSite: true
+      showInCv: true
+      tags: ["ai"]
+    - id: "vscode-agents"
+      name:
+        en: "VS Code Agents"
+        es: "VS Code Agents"
+      url: "https://code.visualstudio.com/docs/copilot/overview"
+      showOnSite: true
+      showInCv: true
+      tags: ["ai", "developer-tools"]
+    - id: "github-copilot"
+      name:
+        en: "GitHub Copilot"
+        es: "GitHub Copilot"
+      url: "https://github.com/features/copilot"
+      showOnSite: true
+      showInCv: true
+      tags: ["ai", "developer-tools"]
+    - id: "google-ai-studio"
+      name:
+        en: "Google AI Studio"
+        es: "Google AI Studio"
+      url: "https://aistudio.google.com/"
+      showOnSite: true
+      showInCv: true
+      tags: ["ai", "developer-tools"]
+    - id: "notebooklm"
+      name:
+        en: "NotebookLM"
+        es: "NotebookLM"
+      url: "https://notebooklm.google.com/"
+      showOnSite: true
+      showInCv: true
+      tags: ["ai", "research"]
+    - id: "antigravity"
+      name:
+        en: "Antigravity"
+        es: "Antigravity"
+      url: "https://antigravity.google/"
+      showOnSite: true
+      showInCv: true
+      tags: ["ai", "developer-tools"]
+    - id: "google-flow"
+      name:
+        en: "Google Flow"
+        es: "Google Flow"
+      url: "https://flow.google/"
+      showOnSite: true
+      showInCv: true
+      tags: ["ai"]
 
 - id: "spoken-languages"
   category: "spoken"

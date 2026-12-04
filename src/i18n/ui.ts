@@ -61,6 +61,10 @@ export const ui = {
     copied: "Copied",
     present: "Present",
     backToTop: "Back to top",
+    technicalStack: "Technical stack",
+    readFullBackground: "Full background in CV",
+    previousItem: "Previous research highlight",
+    nextItem: "Next research highlight",
   },
   es: {
     nav: {
@@ -123,6 +127,10 @@ export const ui = {
     copied: "Copiado",
     present: "Presente",
     backToTop: "Volver arriba",
+    technicalStack: "Herramientas técnicas",
+    readFullBackground: "Trayectoria completa en el CV",
+    previousItem: "Investigación destacada anterior",
+    nextItem: "Siguiente investigación destacada",
   },
 } as const;
 

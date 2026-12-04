@@ -123,61 +123,73 @@ const contributionsHref = localizedPath("/contributions", locale);
 </BaseLayout>
 
 <script>
-  let selectedYear = "all";
-  let selectedTopic = "all";
+  document.addEventListener("astro:page-load", () => {
+    const yearButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter-year]");
+    const topicButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter-topic]");
+    const rows = document.querySelectorAll<HTMLElement>("[data-publication-item]");
+    const emptyState = document.querySelector<HTMLElement>("[data-publications-empty]");
+    const resetButton = document.querySelector<HTMLButtonElement>(
+      "[data-reset-publication-filters]",
+    );
+    if (rows.length === 0 && yearButtons.length === 0) return;
 
-  const yearButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter-year]");
-  const topicButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter-topic]");
-  const rows = document.querySelectorAll<HTMLElement>("[data-publication-item]");
-  const emptyState = document.querySelector<HTMLElement>("[data-publications-empty]");
-  const resetButton = document.querySelector<HTMLButtonElement>("[data-reset-publication-filters]");
+    let selectedYear = "all";
+    let selectedTopic = "all";
 
-  function syncButtons(
-    buttons: NodeListOf<HTMLButtonElement>,
-    attr: "filterYear" | "filterTopic",
-    active: string,
-  ) {
-    buttons.forEach((btn) => {
-      const isActive = btn.dataset[attr] === active;
-      btn.classList.toggle("active-filter", isActive);
-      btn.setAttribute("aria-pressed", String(isActive));
+    function syncButtons(
+      buttons: NodeListOf<HTMLButtonElement>,
+      attr: "filterYear" | "filterTopic",
+      active: string,
+    ) {
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset[attr] === active;
+        btn.classList.toggle("active-filter", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    function applyFilters() {
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const matchesYear = selectedYear === "all" || row.dataset.publicationYear === selectedYear;
+        const topics = (row.dataset.publicationTopics ?? "").split(",").filter(Boolean);
+        const matchesTopic = selectedTopic === "all" || topics.includes(selectedTopic);
+        const visible = matchesYear && matchesTopic;
+        row.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      if (emptyState) emptyState.classList.toggle("hidden", visibleCount > 0);
+    }
+
+    yearButtons.forEach((button) => {
+      if (button.dataset.bound === "true") return;
+      button.dataset.bound = "true";
+      button.addEventListener("click", () => {
+        selectedYear = button.dataset.filterYear ?? "all";
+        syncButtons(yearButtons, "filterYear", selectedYear);
+        applyFilters();
+      });
     });
-  }
 
-  function applyFilters() {
-    let visibleCount = 0;
-    rows.forEach((row) => {
-      const matchesYear = selectedYear === "all" || row.dataset.publicationYear === selectedYear;
-      const topics = (row.dataset.publicationTopics ?? "").split(",").filter(Boolean);
-      const matchesTopic = selectedTopic === "all" || topics.includes(selectedTopic);
-      const visible = matchesYear && matchesTopic;
-      row.hidden = !visible;
-      if (visible) visibleCount += 1;
+    topicButtons.forEach((button) => {
+      if (button.dataset.bound === "true") return;
+      button.dataset.bound = "true";
+      button.addEventListener("click", () => {
+        selectedTopic = button.dataset.filterTopic ?? "all";
+        syncButtons(topicButtons, "filterTopic", selectedTopic);
+        applyFilters();
+      });
     });
-    if (emptyState) emptyState.classList.toggle("hidden", visibleCount > 0);
-  }
 
-  yearButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      selectedYear = button.dataset.filterYear ?? "all";
-      syncButtons(yearButtons, "filterYear", selectedYear);
-      applyFilters();
-    });
-  });
-
-  topicButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      selectedTopic = button.dataset.filterTopic ?? "all";
-      syncButtons(topicButtons, "filterTopic", selectedTopic);
-      applyFilters();
-    });
-  });
-
-  resetButton?.addEventListener("click", () => {
-    selectedYear = "all";
-    selectedTopic = "all";
-    syncButtons(yearButtons, "filterYear", selectedYear);
-    syncButtons(topicButtons, "filterTopic", selectedTopic);
-    applyFilters();
+    if (resetButton && resetButton.dataset.bound !== "true") {
+      resetButton.dataset.bound = "true";
+      resetButton.addEventListener("click", () => {
+        selectedYear = "all";
+        selectedTopic = "all";
+        syncButtons(yearButtons, "filterYear", selectedYear);
+        syncButtons(topicButtons, "filterTopic", selectedTopic);
+        applyFilters();
+      });
+    }
   });
 </script>

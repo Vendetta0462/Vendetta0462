@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import type { MasterArchive } from "../lib/archive";
@@ -52,12 +53,20 @@ const alternatePath = localizedPath(pathname, locale === "en" ? "es" : "en");
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     />
     <title>{title}</title>
+    <ClientRouter />
     <script is:inline>
-      const saved = localStorage.getItem("theme");
-      if (saved === "light") {
-        document.documentElement.classList.remove("dark");
-      } else {
-        document.documentElement.classList.add("dark");
+      function applySavedTheme() {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light") {
+          document.documentElement.classList.remove("dark");
+        } else {
+          document.documentElement.classList.add("dark");
+        }
+      }
+      applySavedTheme();
+      if (!window.__themeSwapBound) {
+        window.__themeSwapBound = true;
+        document.addEventListener("astro:after-swap", applySavedTheme);
       }
     </script>
     <script is:inline define:vars={{ currentLocale: locale, alternatePath }}>
@@ -101,7 +110,7 @@ const alternatePath = localizedPath(pathname, locale === "en" ? "es" : "en");
       ]}
     >
       {showSidebar && <IdentitySidebar archive={archive} locale={locale} labels={labels} />}
-      <main class="min-w-0">
+      <main class="min-w-0" transition:name="page-content">
         <slot />
       </main>
     </div>
@@ -109,6 +118,8 @@ const alternatePath = localizedPath(pathname, locale === "en" ? "es" : "en");
     <button
       type="button"
       data-back-to-top
+      transition:name="back-to-top"
+      transition:animate="none"
       aria-label={labels.backToTop}
       title={labels.backToTop}
       aria-hidden="true"
@@ -133,39 +144,53 @@ const alternatePath = localizedPath(pathname, locale === "en" ? "es" : "en");
     {import.meta.env.PROD && <Analytics />}
     {import.meta.env.PROD && <SpeedInsights />}
     <script is:inline>
-      document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
-        const dark = document.documentElement.classList.toggle("dark");
-        localStorage.setItem("theme", dark ? "dark" : "light");
-      });
-      document.querySelectorAll("[data-locale-switch]").forEach((el) => {
-        el.addEventListener("click", () => {
-          try {
-            const nextLocale = el.getAttribute("data-locale-switch");
-            if (nextLocale === "en" || nextLocale === "es") {
-              localStorage.setItem("locale", nextLocale);
-            }
-          } catch {
-            // Ignore storage errors when localStorage is unavailable.
-          }
-        });
-      });
-      const backToTopBtn = document.querySelector("[data-back-to-top]");
-      if (backToTopBtn) {
+      if (!window.__baseUiBound) {
+        window.__baseUiBound = true;
         const updateBackToTop = () => {
+          const btn = document.querySelector("[data-back-to-top]");
+          if (!btn) return;
           const visible = window.scrollY > 320;
-          backToTopBtn.classList.toggle("opacity-100", visible);
-          backToTopBtn.classList.toggle("translate-y-0", visible);
-          backToTopBtn.classList.toggle("opacity-0", !visible);
-          backToTopBtn.classList.toggle("translate-y-2", !visible);
-          backToTopBtn.classList.toggle("pointer-events-none", !visible);
-          backToTopBtn.setAttribute("aria-hidden", String(!visible));
-          backToTopBtn.setAttribute("tabindex", visible ? "0" : "-1");
+          btn.classList.toggle("opacity-100", visible);
+          btn.classList.toggle("translate-y-0", visible);
+          btn.classList.toggle("opacity-0", !visible);
+          btn.classList.toggle("translate-y-2", !visible);
+          btn.classList.toggle("pointer-events-none", !visible);
+          btn.setAttribute("aria-hidden", String(!visible));
+          btn.setAttribute("tabindex", visible ? "0" : "-1");
         };
         window.addEventListener("scroll", updateBackToTop, { passive: true });
-        updateBackToTop();
-        backToTopBtn.addEventListener("click", () => {
-          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+        document.addEventListener("astro:page-load", () => {
+          const themeBtn = document.querySelector("[data-theme-toggle]");
+          if (themeBtn && themeBtn.dataset.bound !== "true") {
+            themeBtn.dataset.bound = "true";
+            themeBtn.addEventListener("click", () => {
+              const dark = document.documentElement.classList.toggle("dark");
+              localStorage.setItem("theme", dark ? "dark" : "light");
+            });
+          }
+          document.querySelectorAll("[data-locale-switch]").forEach((el) => {
+            if (el.dataset.bound === "true") return;
+            el.dataset.bound = "true";
+            el.addEventListener("click", () => {
+              try {
+                const nextLocale = el.getAttribute("data-locale-switch");
+                if (nextLocale === "en" || nextLocale === "es") {
+                  localStorage.setItem("locale", nextLocale);
+                }
+              } catch {
+                // Ignore storage errors when localStorage is unavailable.
+              }
+            });
+          });
+          const backToTopBtn = document.querySelector("[data-back-to-top]");
+          if (backToTopBtn && backToTopBtn.dataset.bound !== "true") {
+            backToTopBtn.dataset.bound = "true";
+            backToTopBtn.addEventListener("click", () => {
+              const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+            });
+          }
+          updateBackToTop();
         });
       }
     </script>

@@ -89,6 +89,7 @@
 .nav-link {
   color: var(--text-muted);
   text-decoration: none;
+  transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-link.active,
@@ -112,8 +113,10 @@
   padding: 0.7rem 1rem;
   text-decoration: none;
   transition:
-    background-color 150ms ease,
-    color 150ms ease;
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .button-primary {
@@ -137,15 +140,17 @@
 
 .section-block {
   border-top: 1px solid var(--border-subtle);
-  margin-top: 5rem;
+  margin-top: 4.5rem;
   padding-top: 1.5rem;
 }
 
 .section-heading {
   align-items: baseline;
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
   justify-content: space-between;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .tag {
@@ -157,9 +162,9 @@
   padding: 0.3rem 0.5rem;
   text-transform: uppercase;
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease;
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tag.active-filter {
@@ -169,11 +174,225 @@
   font-weight: 600;
 }
 
+.skill-item {
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-item:hover {
+  background: var(--bg-subtle);
+  border-color: var(--accent-link);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.js-reveal .reveal-section {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-reveal .reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth tab-to-tab page view transitions */
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(page-content) {
+  animation: 180ms cubic-bezier(0.4, 0, 1, 1) both pageFadeOut;
+}
+
+::view-transition-new(page-content) {
+  animation: 260ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both pageFadeIn;
+}
+
+/* Rotating research spotlight cards */
+@keyframes spotlightProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.research-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.research-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--accent-link);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.research-spotlight-grid[data-carousel-ready="true"] .research-spotlight-card {
+  opacity: 0.78;
+}
+
+.research-spotlight-grid[data-carousel-ready="true"] .research-spotlight-card:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.research-spotlight-grid[data-carousel-ready="true"] .research-spotlight-card[data-active="true"] {
+  opacity: 1;
+  border-color: var(--accent-link);
+  background: color-mix(in srgb, var(--bg-subtle) 55%, var(--bg-surface));
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px -18px color-mix(in srgb, var(--accent-link) 65%, transparent);
+}
+
+.research-spotlight-grid[data-carousel-ready="true"]
+  .research-spotlight-card[data-active="true"]::before {
+  opacity: 1;
+  animation: spotlightProgress 5500ms linear forwards;
+}
+
+.research-spotlight-grid[data-paused="true"] .research-spotlight-card[data-active="true"]::before {
+  animation-play-state: paused;
+}
+
+.spotlight-dot {
+  transition:
+    background-color 200ms ease,
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spotlight-dot[data-active="true"] {
+  background: var(--accent-link);
+  transform: scaleX(1.35);
+}
+
+/* Staggered technical stack panel and item cascade */
+.skill-panel {
+  transition:
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-panel:hover {
+  border-color: color-mix(in srgb, var(--accent-link) 55%, var(--border-subtle));
+}
+
+.js-reveal .reveal-section:not(.is-visible) .skill-panel {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.js-reveal .reveal-section.is-visible .skill-panel {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--panel-index, 0) * 80ms);
+}
+
+.js-reveal .reveal-section:not(.is-visible) .skill-chip {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.js-reveal .reveal-section.is-visible .skill-chip {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 280ms cubic-bezier(0.16, 1, 0.3, 1)
+      calc(var(--panel-index, 0) * 70ms + var(--chip-index, 0) * 24ms),
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1)
+      calc(var(--panel-index, 0) * 70ms + var(--chip-index, 0) * 24ms),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-reveal .reveal-section.is-visible .skill-item.skill-chip:hover {
+  transform: translateY(-2px);
+  transition-delay: 0ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
+    animation: none;
+  }
+
+  .nav-link,
   .tag,
+  .skill-item,
+  .skill-panel,
+  .skill-chip,
+  .research-spotlight-card,
+  .spotlight-dot,
   .button-primary,
-  .button-secondary {
+  .button-secondary,
+  .js-reveal .reveal-section {
     transition: none;
+    animation: none;
+  }
+
+  .skill-item:hover,
+  .research-spotlight-card:hover,
+  .research-spotlight-grid[data-carousel-ready="true"]
+    .research-spotlight-card[data-active="true"] {
+    transform: none;
+  }
+
+  .research-spotlight-grid[data-carousel-ready="true"]
+    .research-spotlight-card[data-active="true"]::before {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .js-reveal .reveal-section,
+  .js-reveal .reveal-section .skill-panel,
+  .js-reveal .reveal-section .skill-chip {
+    opacity: 1;
+    transform: none;
   }
 }
 

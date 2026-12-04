@@ -6,23 +6,53 @@ import type { Locale } from "../lib/text";
 interface Props {
   group: SkillGroup;
   locale: Locale;
+  panelIndex?: number;
 }
 
-const { group, locale } = Astro.props;
+const { group, locale, panelIndex = 0 } = Astro.props;
+const visibleItems = group.items.filter((item) => item.showOnSite);
 ---
 
-<section>
+<section
+  class="skill-panel rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-5 sm:p-6"
+  style={`--panel-index: ${panelIndex};`}
+>
   <h3 class="text-xl font-semibold">{localize(group.title, locale)}</h3>
   <div class="mt-4 flex flex-wrap gap-2">
-    {group.items
-      .filter((item) => item.showOnSite)
-      .map((item) => (
+    {visibleItems.map((item, chipIndex) => {
+      const name = localize(item.name, locale);
+      const detail = item.detail ? localize(item.detail, locale) : undefined;
+      if (item.url) {
+        return (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="skill-item skill-chip group inline-flex items-baseline gap-1.5 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-3 py-1.5 text-sm text-[var(--text-secondary)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-link)]"
+            style={`--chip-index: ${chipIndex};`}
+            title={detail}
+          >
+            <span>{name}</span>
+            {detail && <span class="text-xs text-[var(--text-muted)]">· {detail}</span>}
+            <span
+              class="text-[10px] text-[var(--text-muted)] opacity-60 transition-opacity duration-150 group-hover:text-[var(--accent-link)] group-hover:opacity-100"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+          </a>
+        );
+      }
+      return (
         <span
-          class="border border-[var(--border-subtle)] px-3 py-2 text-sm text-[var(--text-secondary)]"
-          title={item.detail ? localize(item.detail, locale) : undefined}
+          class="skill-chip inline-flex items-baseline gap-1.5 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-3 py-1.5 text-sm text-[var(--text-secondary)]"
+          style={`--chip-index: ${chipIndex};`}
+          title={detail}
         >
-          {localize(item.name, locale)}
+          <span>{name}</span>
+          {detail && <span class="text-xs text-[var(--text-muted)]">· {detail}</span>}
         </span>
-      ))}
+      );
+    })}
   </div>
 </section>

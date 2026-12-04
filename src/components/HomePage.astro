@@ -1,0 +1,291 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ResearchCard from "./ResearchCard.astro";
+import PublicationCard from "./PublicationCard.astro";
+import SkillGroup from "./SkillGroup.astro";
+import ProfileLinkButtons from "./ProfileLinkButtons.astro";
+import { Image } from "astro:assets";
+import { filterFeatured, loadArchive, localize } from "../lib/archive";
+import { getUi, localizedPath } from "../i18n/ui";
+import { stripMathMarkup, type Locale } from "../lib/text";
+import portrait from "../assets/portrait.jpg";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const archive = loadArchive();
+const labels = getUi(locale);
+const profile = archive.profile;
+const featuredResearch = filterFeatured(archive.research).slice(0, 3);
+const featuredPublications = filterFeatured(archive.publications).slice(0, 3);
+const visibleSkills = archive.skills.filter((group) => group.showOnSite);
+
+const pathname = localizedPath("/", locale);
+const researchHref = localizedPath("/research", locale);
+const publicationsHref = localizedPath("/publications", locale);
+const contributionsHref = localizedPath("/contributions", locale);
+const cvHref = localizedPath("/cv", locale);
+const portraitAlt =
+  locale === "es" ? `Retrato de ${profile.fullName}` : `Portrait of ${profile.fullName}`;
+---
+
+<BaseLayout
+  archive={archive}
+  locale={locale}
+  pathname={pathname}
+  title={`${profile.fullName} · ${localize(profile.cvSubtitle, locale)}`}
+  description={stripMathMarkup(localize(profile.shortBio, locale))}
+  showSidebar={false}
+>
+  <section class="py-6 sm:py-10 lg:py-14">
+    <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:gap-8 lg:grid-cols-[minmax(0,1.35fr)_auto] lg:items-center lg:gap-x-12 lg:gap-y-0">
+      <div class="min-w-0 lg:col-start-1 lg:row-start-1">
+        <p class="eyebrow text-[10px] sm:text-[0.7rem]">{labels.availability}</p>
+        <h1 class="mt-2.5 text-balance text-[1.85rem] font-semibold leading-[1.02] sm:mt-4 sm:text-5xl lg:mt-5 lg:text-6xl xl:text-7xl">
+          {profile.fullName}
+        </h1>
+        <p class="mt-2.5 text-sm leading-snug text-[var(--text-secondary)] sm:mt-4 sm:text-lg lg:mt-6 lg:max-w-2xl lg:text-xl lg:leading-8">
+          {localize(profile.headline, locale)}
+        </p>
+      </div>
+      <div class="shrink-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-self-end">
+        <Image
+          class="h-32 w-24 rounded-sm border border-[var(--border-subtle)] object-cover sm:h-48 sm:w-36 lg:h-80 lg:w-64"
+          src={portrait}
+          alt={portraitAlt}
+        />
+        <p class="mt-2 max-w-[6rem] font-mono text-[9px] uppercase leading-tight tracking-[0.12em] text-[var(--text-muted)] sm:max-w-[9rem] sm:text-[11px] lg:mt-3 lg:max-w-none lg:text-xs lg:tracking-[0.16em]">
+          {localize(profile.location, locale)}
+        </p>
+      </div>
+      <div class="col-span-2 mt-4 lg:col-span-1 lg:col-start-1 lg:row-start-2 lg:mt-6">
+        <p class="max-w-2xl text-sm leading-6 text-[var(--text-secondary)] sm:text-base sm:leading-7">
+          {localize(profile.shortBio, locale)}
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-2.5 lg:mt-8">
+          <a class="button-primary text-sm" href={researchHref}>
+            {labels.selectedResearch} →
+          </a>
+          <a class="button-secondary text-sm" href={cvHref}>
+            {labels.nav.cv}
+          </a>
+          <span
+            class="hidden h-6 w-px bg-[var(--border-subtle)] sm:inline-block"
+            aria-hidden="true"
+          ></span>
+          <ProfileLinkButtons links={profile.links} ariaLabel={labels.links} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block reveal-section" data-research-spotlight>
+    <div class="section-heading">
+      <p class="eyebrow">01 / {labels.selectedResearch}</p>
+      <div class="flex items-center gap-3 text-sm">
+        {featuredResearch.length > 1 && (
+          <div class="no-print flex items-center gap-1.5">
+            <button
+              type="button"
+              data-spotlight-prev
+              aria-label={labels.previousItem}
+              class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-sm border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--accent-link)] hover:text-[var(--text-primary)]"
+            >
+              ←
+            </button>
+            <div class="flex items-center gap-1.5 px-1" aria-hidden="true">
+              {featuredResearch.map((item, idx) => (
+                <button
+                  type="button"
+                  data-spotlight-dot={String(idx)}
+                  data-active={idx === 0 ? "true" : "false"}
+                  tabindex="-1"
+                  aria-label={localize(item.role, locale)}
+                  class="spotlight-dot h-1.5 w-4 cursor-pointer rounded-xs bg-[var(--border-subtle)]"
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              data-spotlight-next
+              aria-label={labels.nextItem}
+              class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-sm border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--accent-link)] hover:text-[var(--text-primary)]"
+            >
+              →
+            </button>
+          </div>
+        )}
+        <a href={researchHref}>{labels.viewAll} →</a>
+      </div>
+    </div>
+    <div class="research-spotlight-grid grid gap-5 lg:grid-cols-3" data-spotlight-grid>
+      {featuredResearch.map((item, index) => (
+        <ResearchCard item={item} locale={locale} preview index={index} />
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block reveal-section">
+    <div class="section-heading">
+      <p class="eyebrow">02 / {labels.selectedPublications}</p>
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <a
+          class="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+          href={contributionsHref}
+        >
+          {labels.nav.contributions} →
+        </a>
+        <a href={publicationsHref}>{labels.viewAll} →</a>
+      </div>
+    </div>
+    <div>
+      {featuredPublications.map((item) => (
+        <PublicationCard item={item} locale={locale} labels={labels} authorIdentity={profile} />
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block reveal-section">
+    <div class="section-heading">
+      <p class="eyebrow">03 / {labels.technicalStack}</p>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2">
+      {visibleSkills.map((group, index) => (
+        <SkillGroup group={group} locale={locale} panelIndex={index} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  let spotlightTimer: number | undefined;
+
+  function stopSpotlightTimer() {
+    if (spotlightTimer !== undefined) {
+      window.clearInterval(spotlightTimer);
+      spotlightTimer = undefined;
+    }
+  }
+
+  function initHomeAnimations() {
+    stopSpotlightTimer();
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sections = document.querySelectorAll<HTMLElement>(".reveal-section");
+
+    if (!prefersReducedMotion && "IntersectionObserver" in window && sections.length > 0) {
+      document.documentElement.classList.add("js-reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -36px 0px", threshold: 0.06 },
+      );
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          section.classList.add("is-visible");
+        } else {
+          observer.observe(section);
+        }
+      });
+    } else {
+      sections.forEach((section) => section.classList.add("is-visible"));
+    }
+
+    const spotlightRoot = document.querySelector<HTMLElement>("[data-research-spotlight]");
+    const grid = spotlightRoot?.querySelector<HTMLElement>("[data-spotlight-grid]");
+    const cards = Array.from(
+      spotlightRoot?.querySelectorAll<HTMLElement>("[data-research-card]") ?? [],
+    );
+    const dots = Array.from(
+      spotlightRoot?.querySelectorAll<HTMLButtonElement>("[data-spotlight-dot]") ?? [],
+    );
+    const prevBtn = spotlightRoot?.querySelector<HTMLButtonElement>("[data-spotlight-prev]");
+    const nextBtn = spotlightRoot?.querySelector<HTMLButtonElement>("[data-spotlight-next]");
+
+    if (!spotlightRoot || !grid || cards.length < 2) return;
+
+    let activeIndex = 0;
+    let paused = false;
+
+    const setActive = (nextIndex: number) => {
+      activeIndex = (nextIndex + cards.length) % cards.length;
+      cards.forEach((card, idx) => {
+        const isCurrent = idx === activeIndex;
+        card.dataset.active = String(isCurrent);
+      });
+      dots.forEach((dot, idx) => {
+        dot.dataset.active = String(idx === activeIndex);
+      });
+    };
+
+    const restartTimer = () => {
+      stopSpotlightTimer();
+      if (prefersReducedMotion || paused) return;
+      spotlightTimer = window.setInterval(() => {
+        setActive(activeIndex + 1);
+      }, 5500);
+    };
+
+    grid.dataset.carouselReady = "true";
+    setActive(0);
+
+    if (spotlightRoot.dataset.spotlightBound !== "true") {
+      spotlightRoot.dataset.spotlightBound = "true";
+
+      cards.forEach((card, idx) => {
+        card.addEventListener("click", () => {
+          setActive(idx);
+          restartTimer();
+        });
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener("click", () => {
+          setActive(idx);
+          restartTimer();
+        });
+      });
+
+      prevBtn?.addEventListener("click", () => {
+        setActive(activeIndex - 1);
+        restartTimer();
+      });
+
+      nextBtn?.addEventListener("click", () => {
+        setActive(activeIndex + 1);
+        restartTimer();
+      });
+
+      const pause = () => {
+        paused = true;
+        grid.dataset.paused = "true";
+        stopSpotlightTimer();
+      };
+
+      const resume = () => {
+        paused = false;
+        grid.dataset.paused = "false";
+        restartTimer();
+      };
+
+      grid.addEventListener("mouseenter", pause);
+      grid.addEventListener("mouseleave", resume);
+      grid.addEventListener("focusin", pause);
+      grid.addEventListener("focusout", resume);
+    }
+
+    restartTimer();
+  }
+
+  document.addEventListener("astro:page-load", initHomeAnimations);
+  document.addEventListener("astro:before-swap", stopSpotlightTimer);
+</script>

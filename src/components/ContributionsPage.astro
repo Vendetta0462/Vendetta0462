@@ -84,34 +84,44 @@ const publicationsHref = localizedPath("/publications", locale);
 </BaseLayout>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-contribution-filter]");
-  const rows = document.querySelectorAll<HTMLElement>("[data-contribution-kind]");
-  const emptyState = document.querySelector<HTMLElement>("[data-contributions-empty]");
-  const resetButton = document.querySelector<HTMLButtonElement>("[data-reset-contribution-filter]");
+  document.addEventListener("astro:page-load", () => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-contribution-filter]");
+    const rows = document.querySelectorAll<HTMLElement>("[data-contribution-kind]");
+    const emptyState = document.querySelector<HTMLElement>("[data-contributions-empty]");
+    const resetButton = document.querySelector<HTMLButtonElement>(
+      "[data-reset-contribution-filter]",
+    );
+    if (rows.length === 0 && buttons.length === 0) return;
 
-  function applyFilter(selectedKind: string) {
-    buttons.forEach((btn) => {
-      const isActive = btn.dataset.contributionFilter === selectedKind;
-      btn.classList.toggle("active-filter", isActive);
-      btn.setAttribute("aria-pressed", String(isActive));
+    function applyFilter(selectedKind: string) {
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.contributionFilter === selectedKind;
+        btn.classList.toggle("active-filter", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const visible = selectedKind === "all" || row.dataset.contributionKind === selectedKind;
+        row.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      if (emptyState) emptyState.classList.toggle("hidden", visibleCount > 0);
+    }
+
+    buttons.forEach((button) => {
+      if (button.dataset.bound === "true") return;
+      button.dataset.bound = "true";
+      button.addEventListener("click", () => {
+        applyFilter(button.dataset.contributionFilter ?? "all");
+      });
     });
 
-    let visibleCount = 0;
-    rows.forEach((row) => {
-      const visible = selectedKind === "all" || row.dataset.contributionKind === selectedKind;
-      row.hidden = !visible;
-      if (visible) visibleCount += 1;
-    });
-    if (emptyState) emptyState.classList.toggle("hidden", visibleCount > 0);
-  }
-
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      applyFilter(button.dataset.contributionFilter ?? "all");
-    });
-  });
-
-  resetButton?.addEventListener("click", () => {
-    applyFilter("all");
+    if (resetButton && resetButton.dataset.bound !== "true") {
+      resetButton.dataset.bound = "true";
+      resetButton.addEventListener("click", () => {
+        applyFilter("all");
+      });
+    }
   });
 </script>

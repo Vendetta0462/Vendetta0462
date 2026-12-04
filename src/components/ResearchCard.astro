@@ -7,33 +7,59 @@ import type { Locale } from "../lib/text";
 interface Props {
   item: Research;
   locale: Locale;
+  preview?: boolean;
+  index?: number;
 }
-const { item, locale } = Astro.props;
+const { item, locale, preview = false, index = 0 } = Astro.props;
+const summaryText = localize(item.summary, locale);
+const firstSummaryParagraph = summaryText.split(/\n\s*\n/)[0] ?? summaryText;
 ---
 
-<article class="border-l-2 border-[var(--accent-link)] pl-5">
-  <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-link)]">
-    {localize(item.period, locale)}
-  </p>
-  <h3 class="mt-2 text-2xl font-semibold">{item.role[locale] ?? item.role.en}</h3>
+<article
+  class:list={[
+    preview
+      ? "research-spotlight-card flex h-full cursor-pointer flex-col rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 p-5 sm:p-6"
+      : "border-l-2 border-[var(--accent-link)] pl-5",
+  ]}
+  data-research-card={preview ? String(index) : undefined}
+  data-active={preview && index === 0 ? "true" : undefined}
+>
+  <div class="flex items-baseline justify-between gap-2">
+    <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-link)]">
+      {localize(item.period, locale)}
+    </p>
+    {preview && (
+      <span class="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">0{index + 1}</span>
+    )}
+  </div>
+  <h3 class:list={["mt-2 font-semibold leading-snug", preview ? "text-xl" : "text-2xl"]}>
+    {item.role[locale] ?? item.role.en}
+  </h3>
   <p class="mt-1 text-sm text-[var(--text-muted)]">
     {item.institution} · {item.location[locale] ?? item.location.en}
   </p>
   <p
-    class="mt-4 leading-7 text-[var(--text-secondary)]"
-    set:html={renderMathHtml(localize(item.summary, locale))}
+    class:list={[
+      "text-[var(--text-secondary)]",
+      preview ? "mt-3 text-sm leading-6" : "mt-4 leading-7",
+    ]}
+    set:html={renderMathHtml(preview ? firstSummaryParagraph : summaryText)}
   />
-  <ul class="mt-4 space-y-2 text-sm leading-6 text-[var(--text-secondary)]">
-    {item.bullets.map((bullet) => (
-      <li class="flex gap-2">
-        <span class="text-[var(--accent-link)]">—</span>
-        <span set:html={renderMathHtml(localize(bullet, locale))} />
-      </li>
-    ))}
-  </ul>
-  <div class="mt-4 flex flex-wrap gap-2">
-    {item.methods.map((method) => (
-      <span class="tag">{method}</span>
-    ))}
-  </div>
+  {!preview && (
+    <>
+      <ul class="mt-4 space-y-2 text-sm leading-6 text-[var(--text-secondary)]">
+        {item.bullets.map((bullet) => (
+          <li class="flex gap-2">
+            <span class="text-[var(--accent-link)]">—</span>
+            <span set:html={renderMathHtml(localize(bullet, locale))} />
+          </li>
+        ))}
+      </ul>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {item.methods.map((method) => (
+          <span class="tag">{method}</span>
+        ))}
+      </div>
+    </>
+  )}
 </article>

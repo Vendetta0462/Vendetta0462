@@ -115,31 +115,33 @@ const kindLabel = labels.kindSingular[item.kind] ?? item.kind;
 </article>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>(".copy-bibtex").forEach((button) => {
-    if (button.dataset.copyBound === "true") return;
-    button.dataset.copyBound = "true";
-    button.addEventListener("click", async () => {
-      const bibtex = button.dataset.bibtex;
-      if (!bibtex) return;
-      try {
-        await navigator.clipboard.writeText(bibtex);
-      } catch {
-        const textarea = document.createElement("textarea");
-        textarea.value = bibtex;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
-      }
-      const defaultLabel = button.dataset.labelDefault ?? button.textContent ?? "Copy BibTeX";
-      const copiedLabel = button.dataset.labelCopied ?? "Copied";
-      button.textContent = copiedLabel;
-      window.setTimeout(() => {
-        button.textContent = defaultLabel;
-      }, 2000);
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLButtonElement>(".copy-bibtex").forEach((button) => {
+      if (button.dataset.copyBound === "true") return;
+      button.dataset.copyBound = "true";
+      button.addEventListener("click", async () => {
+        const bibtex = button.dataset.bibtex;
+        if (!bibtex) return;
+        try {
+          await navigator.clipboard.writeText(bibtex);
+        } catch {
+          const textarea = document.createElement("textarea");
+          textarea.value = bibtex;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+        }
+        const defaultLabel = button.dataset.labelDefault ?? button.textContent ?? "Copy BibTeX";
+        const copiedLabel = button.dataset.labelCopied ?? "Copied";
+        button.textContent = copiedLabel;
+        window.setTimeout(() => {
+          button.textContent = defaultLabel;
+        }, 2000);
+      });
     });
   });
 </script>
