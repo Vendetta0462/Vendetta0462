@@ -2,11 +2,17 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
-const siteUrl = process.env.SITE_URL ?? "https://nicolasmantillamolina.vercel.app";
+const defaultSiteUrl = "https://nicolasmantillamolina.vercel.app";
+const rawSiteUrl = process.env.SITE_URL?.trim();
+const siteUrl = rawSiteUrl && URL.canParse(rawSiteUrl) ? rawSiteUrl : defaultSiteUrl;
 
 export default defineConfig({
   site: siteUrl,
   output: "static",
+  server: {
+    host: "0.0.0.0",
+    port: 3000,
+  },
   i18n: {
     defaultLocale: "en",
     locales: ["en", "es"],
@@ -27,5 +33,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      allowedHosts: true,
+    },
   },
 });
