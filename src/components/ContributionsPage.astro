@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PublicationCard from "./PublicationCard.astro";
+import { CONTRIBUTION_KINDS, filterContributions, loadArchive } from "../lib/archive";
+import { getUi, localizedPath } from "../i18n/ui";
+import type { Locale } from "../lib/text";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const archive = loadArchive();
+const labels = getUi(locale);
+const items = filterContributions(archive.contributions);
+const kinds = ["all", ...CONTRIBUTION_KINDS] as const;
+const pathname = localizedPath("/contributions", locale);
+const publicationsHref = localizedPath("/publications", locale);
+---
+
+<BaseLayout
+  archive={archive}
+  locale={locale}
+  pathname={pathname}
+  title={`${labels.nav.contributions} · ${archive.profile.fullName}`}
+  description={labels.contributionsIntro}
+>
+  <header class="max-w-3xl py-8 sm:py-12">
+    <p class="eyebrow">03 / {labels.nav.contributions}</p>
+    <h1 class="mt-4 text-4xl font-semibold sm:text-5xl">{labels.nav.contributions}</h1>
+    <p class="mt-4 text-lg leading-8 text-[var(--text-secondary)]">{labels.contributionsIntro}</p>
+    <p class="mt-3 text-sm text-[var(--text-muted)]">
+      <a href={publicationsHref}>{labels.seePublications} →</a>
+    </p>
+  </header>
+
+  <div
+    class="mb-8 flex flex-wrap items-center gap-2 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 p-4"
+    role="group"
+    aria-label={labels.filterByType}
+  >
+    <span class="mr-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+      {labels.filterByType}:
+    </span>
+    {kinds.map((kind) => (
+      <button
+        class="tag cursor-pointer rounded-sm border border-[var(--border-subtle)] hover:border-[var(--accent-link)]"
+        class:list={{ "active-filter": kind === "all" }}
+        type="button"
+        data-contribution-filter={kind}
+        aria-pressed={kind === "all" ? "true" : "false"}
+      >
+        {labels[kind]}
+      </button>
+    ))}
+  </div>
+
+  <div class="divide-y divide-[var(--border-subtle)]" data-contributions>
+    {items.map((item) => (
+      <div data-contribution-kind={item.kind}>
+        <PublicationCard
+          item={item}
+          locale={locale}
+          labels={labels}
+          authorIdentity={archive.profile}
+        />
+      </div>
+    ))}
+  </div>
+
+  <div
+    class="hidden rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 p-8 text-center"
+    data-contributions-empty
+  >
+    <p class="text-sm text-[var(--text-secondary)]">{labels.noMatchingContributions}</p>
+    <button
+      type="button"
+      class="button-secondary mt-4 cursor-pointer text-xs font-mono uppercase tracking-[0.1em]"
+      data-reset-contribution-filter
+    >
+      {labels.resetFilters}
+    </button>
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-contribution-filter]");
+  const rows = document.querySelectorAll<HTMLElement>("[data-contribution-kind]");
+  const emptyState = document.querySelector<HTMLElement>("[data-contributions-empty]");
+  const resetButton = document.querySelector<HTMLButtonElement>("[data-reset-contribution-filter]");
+
+  function applyFilter(selectedKind: string) {
+    buttons.forEach((btn) => {
+      const isActive = btn.dataset.contributionFilter === selectedKind;
+      btn.classList.toggle("active-filter", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+
+    let visibleCount = 0;
+    rows.forEach((row) => {
+      const visible = selectedKind === "all" || row.dataset.contributionKind === selectedKind;
+      row.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+    if (emptyState) emptyState.classList.toggle("hidden", visibleCount > 0);
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      applyFilter(button.dataset.contributionFilter ?? "all");
+    });
+  });
+
+  resetButton?.addEventListener("click", () => {
+    applyFilter("all");
+  });
+</script>

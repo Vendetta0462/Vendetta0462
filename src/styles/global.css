@@ -156,6 +156,25 @@
   letter-spacing: 0.08em;
   padding: 0.3rem 0.5rem;
   text-transform: uppercase;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.tag.active-filter {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--bg-page);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag,
+  .button-primary,
+  .button-secondary {
+    transition: none;
+  }
 }
 
 @media print {

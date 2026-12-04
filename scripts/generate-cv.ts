@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import {
+  isSelfAuthor,
   loadArchive,
   loadCvPreset,
   localize,
@@ -105,7 +106,10 @@ export function generateLatex(archive: MasterArchive, preset: CvPreset): string 
 
   const education = archive.education.filter((item) => item.showOnSite);
   const research = selectItemsForPreset(archive.research, preset);
-  const publications = selectItemsForPreset(archive.publications, preset);
+  const allAcademicWorks = [...archive.publications, ...archive.contributions].sort((a, b) =>
+    b.dateSort.localeCompare(a.dateSort),
+  );
+  const publications = selectItemsForPreset(allAcademicWorks, preset);
   const honors = selectItemsForPreset(archive.honors, preset);
   const outreach = selectItemsForPreset(archive.outreach, preset);
   const skills = archive.skills.filter(
@@ -154,8 +158,13 @@ export function generateLatex(archive: MasterArchive, preset: CvPreset): string 
   });
 
   const publicationLines = publications.map((item) => {
+    const authors = item.authors
+      .map((author) =>
+        isSelfAuthor(author, profile) ? `\\textbf{${escapeLatex(author)}}` : escapeLatex(author),
+      )
+      .join(", ");
     const details = [
-      escapeLatex(item.authors.join(", ")),
+      authors,
       `\\textit{${text(item.title, locale)}}`,
       text(item.venue, locale),
       String(item.year),

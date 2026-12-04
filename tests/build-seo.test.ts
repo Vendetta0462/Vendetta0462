@@ -25,6 +25,7 @@ describe("production build SEO and privacy", () => {
       ["index.html", "es/index.html"],
       ["research/index.html", "es/research/index.html"],
       ["publications/index.html", "es/publications/index.html"],
+      ["contributions/index.html", "es/contributions/index.html"],
       ["outreach/index.html", "es/outreach/index.html"],
       ["cv/index.html", "es/cv/index.html"],
     ];
@@ -40,6 +41,8 @@ describe("production build SEO and privacy", () => {
       expect(en).toContain('hreflang="es"');
       expect(es).toContain('hreflang="en"');
       expect(es).toContain('hreflang="es"');
+      expect(en).not.toMatch(/-schematic\.svg/);
+      expect(es).not.toMatch(/-schematic\.svg/);
     }
   });
 

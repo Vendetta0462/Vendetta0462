@@ -1,0 +1,183 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PublicationCard from "./PublicationCard.astro";
+import {
+  filterPublications,
+  getPublicationTopics,
+  getPublicationYears,
+  loadArchive,
+} from "../lib/archive";
+import { formatTopicTag, getUi, localizedPath } from "../i18n/ui";
+import type { Locale } from "../lib/text";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const archive = loadArchive();
+const labels = getUi(locale);
+const items = filterPublications(archive.publications);
+const years = getPublicationYears(items);
+const topics = getPublicationTopics(items);
+const pathname = localizedPath("/publications", locale);
+const contributionsHref = localizedPath("/contributions", locale);
+---
+
+<BaseLayout
+  archive={archive}
+  locale={locale}
+  pathname={pathname}
+  title={`${labels.nav.publications} · ${archive.profile.fullName}`}
+  description={labels.publicationsIntro}
+>
+  <header class="max-w-3xl py-8 sm:py-12">
+    <p class="eyebrow">02 / {labels.nav.publications}</p>
+    <h1 class="mt-4 text-4xl font-semibold sm:text-5xl">{labels.nav.publications}</h1>
+    <p class="mt-4 text-lg leading-8 text-[var(--text-secondary)]">{labels.publicationsIntro}</p>
+    <p class="mt-3 text-sm text-[var(--text-muted)]">
+      <a href={contributionsHref}>{labels.seeContributions} →</a>
+    </p>
+  </header>
+
+  <div class="mb-8 space-y-4 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 p-4">
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label={labels.filterByYear}>
+      <span class="mr-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+        {labels.filterByYear}:
+      </span>
+      <button
+        class="tag active-filter cursor-pointer rounded-sm border border-[var(--border-subtle)] hover:border-[var(--accent-link)]"
+        type="button"
+        data-filter-year="all"
+        aria-pressed="true"
+      >
+        {labels.all}
+      </button>
+      {years.map((year) => (
+        <button
+          class="tag cursor-pointer rounded-sm border border-[var(--border-subtle)] hover:border-[var(--accent-link)]"
+          type="button"
+          data-filter-year={String(year)}
+          aria-pressed="false"
+        >
+          {year}
+        </button>
+      ))}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label={labels.filterByTopic}>
+      <span class="mr-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+        {labels.filterByTopic}:
+      </span>
+      <button
+        class="tag active-filter cursor-pointer rounded-sm border border-[var(--border-subtle)] hover:border-[var(--accent-link)]"
+        type="button"
+        data-filter-topic="all"
+        aria-pressed="true"
+      >
+        {labels.all}
+      </button>
+      {topics.map((topic) => (
+        <button
+          class="tag cursor-pointer rounded-sm border border-[var(--border-subtle)] hover:border-[var(--accent-link)]"
+          type="button"
+          data-filter-topic={topic}
+          aria-pressed="false"
+        >
+          {formatTopicTag(topic, locale)}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="divide-y divide-[var(--border-subtle)]" data-publications>
+    {items.map((item) => (
+      <div
+        data-publication-item
+        data-publication-year={String(item.year)}
+        data-publication-topics={item.tags.join(",")}
+      >
+        <PublicationCard
+          item={item}
+          locale={locale}
+          labels={labels}
+          authorIdentity={archive.profile}
+        />
+      </div>
+    ))}
+  </div>
+
+  <div
+    class="hidden rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 p-8 text-center"
+    data-publications-empty
+  >
+    <p class="text-sm text-[var(--text-secondary)]">{labels.noMatchingPublications}</p>
+    <button
+      type="button"
+      class="button-secondary mt-4 cursor-pointer text-xs font-mono uppercase tracking-[0.1em]"
+      data-reset-publication-filters
+    >
+      {labels.resetFilters}
+    </button>
+  </div>
+</BaseLayout>
+
+<script>
+  let selectedYear = "all";
+  let selectedTopic = "all";
+
+  const yearButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter-year]");
+  const topicButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter-topic]");
+  const rows = document.querySelectorAll<HTMLElement>("[data-publication-item]");
+  const emptyState = document.querySelector<HTMLElement>("[data-publications-empty]");
+  const resetButton = document.querySelector<HTMLButtonElement>("[data-reset-publication-filters]");
+
+  function syncButtons(
+    buttons: NodeListOf<HTMLButtonElement>,
+    attr: "filterYear" | "filterTopic",
+    active: string,
+  ) {
+    buttons.forEach((btn) => {
+      const isActive = btn.dataset[attr] === active;
+      btn.classList.toggle("active-filter", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  function applyFilters() {
+    let visibleCount = 0;
+    rows.forEach((row) => {
+      const matchesYear = selectedYear === "all" || row.dataset.publicationYear === selectedYear;
+      const topics = (row.dataset.publicationTopics ?? "").split(",").filter(Boolean);
+      const matchesTopic = selectedTopic === "all" || topics.includes(selectedTopic);
+      const visible = matchesYear && matchesTopic;
+      row.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+    if (emptyState) emptyState.classList.toggle("hidden", visibleCount > 0);
+  }
+
+  yearButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedYear = button.dataset.filterYear ?? "all";
+      syncButtons(yearButtons, "filterYear", selectedYear);
+      applyFilters();
+    });
+  });
+
+  topicButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedTopic = button.dataset.filterTopic ?? "all";
+      syncButtons(topicButtons, "filterTopic", selectedTopic);
+      applyFilters();
+    });
+  });
+
+  resetButton?.addEventListener("click", () => {
+    selectedYear = "all";
+    selectedTopic = "all";
+    syncButtons(yearButtons, "filterYear", selectedYear);
+    syncButtons(topicButtons, "filterTopic", selectedTopic);
+    applyFilters();
+  });
+</script>

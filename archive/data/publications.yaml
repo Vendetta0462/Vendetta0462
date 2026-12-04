@@ -31,50 +31,15 @@
       doi={10.48550/arXiv.2607.14805}
     }
   figure:
-    src: "/images/figures/racimo-network-schematic.svg"
-    kind: "schematic"
+    src: "/images/figures/racimo-arxiv-2026.png"
+    kind: "paper-figure"
     alt:
-      en: "Schematic diagram of the RACiMo citizen science sensor telemetry and school data literacy pipeline"
-      es: "Diagrama esquemático de la red de telemetría ambiental RACiMo y su flujo educativo"
+      en: "Timeline of RACiMo environmental monitoring stations from the 2015 DIWO prototype to 2025 RACiMo Orquídeas Davis stations"
+      es: "Línea de tiempo de las estaciones de monitoreo ambiental RACiMo desde el prototipo DIWO de 2015 hasta las estaciones Davis RACiMo Orquídeas de 2025"
     caption:
-      en: "Schematic: RACiMo sensor telemetry & school data-literacy architecture"
-      es: "Esquema: arquitectura de telemetría y alfabetización de datos RACiMo"
+      en: "Evolution of RACiMo monitoring stations (2015–2025)"
+      es: "Evolución de las estaciones de monitoreo RACiMo (2015–2025)"
   tags: ["citizen-science", "racimo", "outreach", "preprint"]
-  featured: true
-  showOnSite: true
-  showInCv: true
-
-- id: "triumf-poster-2026"
-  title:
-    en: "Investigating neutrinoless and two-neutrino double beta ($\\beta\\beta$-)decay nuclear matrix elements correlation using Valence-Space In-Medium Similarity Renormalization Group (VS-IMSRG)"
-    es: "Estudio de correlaciones entre elementos matriciales nucleares del decaimiento doble beta con y sin neutrinos ($\\beta\\beta$) mediante VS-IMSRG"
-  kind: "poster"
-  authors:
-    - "N. Mantilla-Molina"
-  venue:
-    en: "TRIUMF Undergraduate Poster Presentation Session"
-    es: "Sesión de Pósteres de Pregrado de TRIUMF"
-  location:
-    en: "Vancouver, Canada"
-    es: "Vancouver, Canadá"
-  year: 2026
-  dateSort: "2026-08"
-  status:
-    en: "Poster Presentation"
-    es: "Presentación en Póster"
-  summary:
-    en: "Correlation analysis between $0\\nu\\beta\\beta$ and $2\\nu\\beta\\beta$ nuclear matrix elements across $pf$-shell and medium-mass candidates ($^{48}\\text{Ca}$, $^{76}\\text{Ge}$) decoupled with VS-IMSRG."
-    es: "Análisis de correlación entre elementos matriciales nucleares de $0\\nu\\beta\\beta$ y $2\\nu\\beta\\beta$ en núcleos candidatos ($^{48}\\text{Ca}$, $^{76}\\text{Ge}$) desacoplados con VS-IMSRG."
-  figure:
-    src: "/images/figures/vs-imsrg-schematic.svg"
-    kind: "schematic"
-    alt:
-      en: "Schematic of VS-IMSRG valence-space decoupling and 0vbb/2vbb matrix element correlation"
-      es: "Esquema del desacoplamiento VS-IMSRG y la correlación de elementos matriciales 0vbb/2vbb"
-    caption:
-      en: "Schematic: VS-IMSRG decoupling & $\\beta\\beta$ matrix-element correlation"
-      es: "Esquema: desacoplamiento VS-IMSRG y correlación $\\beta\\beta$"
-  tags: ["nuclear-physics", "vs-imsrg", "triumf", "poster"]
   featured: true
   showOnSite: true
   showInCv: true
@@ -99,156 +64,15 @@
     en: "Relativistic Mean-Field equations of state coupled to the Tolman-Oppenheimer-Volkoff system to constrain neutron star mass-radius curves, saturation properties, and causality bounds."
     es: "Ecuaciones de estado en teoría de campo medio relativista acopladas al sistema Tolman-Oppenheimer-Volkoff para acotar curvas masa-radio, saturación nuclear y causalidad."
   figure:
-    src: "/images/figures/rmf-tov-schematic.svg"
-    kind: "schematic"
+    src: "/images/figures/neutron-star-rmf-2026.png"
+    kind: "paper-figure"
     alt:
-      en: "Schematic neutron star mass-radius curve from RMF equations of state and TOV integration"
-      es: "Curva esquemática masa-radio de estrellas de neutrones obtenida mediante RMF y TOV"
+      en: "Two-panel comparison of RMF equations of state (pressure vs. energy density against the P = rho causality bound) and neutron star mass-radius curves compared with PSR J0740+6620, PSR J0030+0451, and GW190814"
+      es: "Comparación en dos paneles de ecuaciones de estado RMF (presión vs. densidad de energía frente al límite de causalidad P = rho) y curvas masa-radio de estrellas de neutrones comparadas con PSR J0740+6620, PSR J0030+0451 y GW190814"
     caption:
-      en: "Schematic: RMF EoS & TOV mass-radius equilibrium curve"
-      es: "Esquema: EoS RMF y curva de equilibrio masa-radio TOV"
+      en: "RMF equations of state and TOV mass-radius curves vs. observational constraints"
+      es: "Ecuaciones de estado RMF y curvas masa-radio TOV frente a cotas observacionales"
   tags: ["nuclear-astrophysics", "rmf", "tov", "manuscript"]
   featured: true
-  showOnSite: true
-  showInCv: true
-
-- id: "redcolsi-2025"
-  title:
-    en: "RACiMo-Móncora: Citizen Science for Environmental Monitoring in Schools of Bucaramanga"
-    es: "RACiMo-Móncora: Ciencia Ciudadana para el Monitoreo Ambiental en Colegios de Bucaramanga"
-  kind: "poster"
-  authors:
-    - "N. Mantilla-Molina"
-  venue:
-    en: "RedColSI Colombian Research Incubators Annual Meeting"
-    es: "Encuentro Nacional de Semilleros de Investigación RedColSI"
-  location:
-    en: "San Gil, Colombia"
-    es: "San Gil, Colombia"
-  year: 2025
-  dateSort: "2025-10"
-  status:
-    en: "Poster & Contestant"
-    es: "Póster y Ponente"
-  tags: ["citizen-science", "racimo", "outreach", "poster"]
-  featured: false
-  showOnSite: true
-  showInCv: true
-
-- id: "astrofest-cocoa-2024"
-  title:
-    en: "AstroFest / CoCoA 2024"
-    es: "AstroFest / CoCoA 2024"
-  kind: "workshop"
-  authors:
-    - "N. Mantilla-Molina"
-  venue:
-    en: "Congreso Colombiano de Astronomía y Astrofísica (CoCoA) & AstroFest, UIS"
-    es: "Congreso Colombiano de Astronomía y Astrofísica (CoCoA) y AstroFest, UIS"
-  location:
-    en: "Bucaramanga, Colombia"
-    es: "Bucaramanga, Colombia"
-  year: 2024
-  dateSort: "2024-10"
-  status:
-    en: "Organizing Committee Member & Participant"
-    es: "Comité Organizador y Participante"
-  tags: ["astrophysics", "leadership", "workshop"]
-  featured: false
-  showOnSite: true
-  showInCv: true
-
-- id: "astrotwincolo-2023"
-  title:
-    en: "Cosmological Structure Simulations with SWIFT Smooth-Particle Hydrodynamics"
-    es: "Simulaciones de Estructura Cosmológica con Hidrodinámica de Partículas Suavizadas SWIFT"
-  kind: "school"
-  authors:
-    - "N. Mantilla-Molina"
-  venue:
-    en: "AstroTwinCoLO 2023 Cosmological Simulations School"
-    es: "Escuela de Simulaciones Cosmológicas AstroTwinCoLO 2023"
-  location:
-    en: "Medellín, Colombia"
-    es: "Medellín, Colombia"
-  year: 2023
-  dateSort: "2023-11"
-  status:
-    en: "Participant"
-    es: "Participante"
-  summary:
-    en: "Executed SWIFT Smooth-Particle Hydrodynamics (SPH) codes for cosmological structure formation simulations."
-    es: "Ejecución de códigos de hidrodinámica de partículas suavizadas (SWIFT SPH) para simulaciones de formación de estructuras cosmológicas."
-  tags: ["computational", "astrophysics", "sph", "school"]
-  featured: false
-  showOnSite: true
-  showInCv: true
-
-- id: "laconga-2023"
-  title:
-    en: "Citizen Science: From Social Appropriation to Scientific Development"
-    es: "Ciencia Ciudadana: De la Apropiación Social al Desarrollo Científico"
-  kind: "talk"
-  authors:
-    - "N. Mantilla-Molina"
-  venue:
-    en: "LaCoNGA Physics School on Citizen Science"
-    es: "Escuela de Ciencia Ciudadana LaCoNGA Physics"
-  location:
-    en: "Online"
-    es: "En línea"
-  year: 2023
-  dateSort: "2023-09"
-  status:
-    en: "Invited Speaker"
-    es: "Ponente Invitado"
-  tags: ["citizen-science", "outreach", "talk"]
-  featured: false
-  showOnSite: true
-  showInCv: true
-
-- id: "cniia-2023"
-  title:
-    en: "Spatial and temporal analysis of the PM2.5/PM10 ratio in Bogotá"
-    es: "Análisis espacial y temporal de la razón PM2.5/PM10 en Bogotá"
-  kind: "poster"
-  authors:
-    - "N. Mantilla-Molina"
-  venue:
-    en: "CNIIA 4th International Congress"
-    es: "IV Congreso Internacional CNIIA"
-  location:
-    en: "Bogotá, Colombia"
-    es: "Bogotá, Colombia"
-  year: 2023
-  dateSort: "2023-06"
-  status:
-    en: "Poster Presentation"
-    es: "Presentación en Póster"
-  tags: ["data-science", "citizen-science", "poster"]
-  featured: false
-  showOnSite: true
-  showInCv: true
-
-- id: "inveslec-2022"
-  title:
-    en: "Scientific Communication Strategies Implemented by Physicists"
-    es: "Estrategias de Divulgación Científica Implementadas por Físicos"
-  kind: "talk"
-  authors:
-    - "N. Mantilla-Molina"
-  venue:
-    en: "InvEsLec IV"
-    es: "InvEsLec IV"
-  location:
-    en: "Bucaramanga, Colombia"
-    es: "Bucaramanga, Colombia"
-  year: 2022
-  dateSort: "2022-11"
-  status:
-    en: "Speaker"
-    es: "Ponente"
-  tags: ["outreach", "communication", "talk"]
-  featured: false
   showOnSite: true
   showInCv: true

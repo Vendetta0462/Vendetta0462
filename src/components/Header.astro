@@ -14,12 +14,13 @@ const { locale, labels, pathname } = Astro.props;
 const links = [
   ["research", labels.nav.research, "/research"],
   ["publications", labels.nav.publications, "/publications"],
+  ["contributions", labels.nav.contributions, "/contributions"],
   ["outreach", labels.nav.outreach, "/outreach"],
   ["cv", labels.nav.cv, "/cv"],
 ];
 ---
 
-<header class="no-print border-b border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-page)_88%,transparent)] backdrop-blur">
+<header class="no-print sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-page)_88%,transparent)] backdrop-blur">
   <nav
     class="mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 py-3 sm:px-8 lg:px-10"
     aria-label="Primary"

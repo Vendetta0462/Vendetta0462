@@ -16,6 +16,7 @@ describe("master career archive", () => {
     expect(archive.education.length).toBeGreaterThan(0);
     expect(archive.research.length).toBeGreaterThan(0);
     expect(archive.publications.length).toBeGreaterThan(0);
+    expect(archive.contributions.length).toBeGreaterThan(0);
     expect(archive.honors.length).toBeGreaterThan(0);
     expect(archive.outreach.length).toBeGreaterThan(0);
     expect(archive.skills.length).toBeGreaterThan(0);
@@ -27,6 +28,7 @@ describe("master career archive", () => {
       ["education", archive.education],
       ["research", archive.research],
       ["publications", archive.publications],
+      ["contributions", archive.contributions],
       ["honors", archive.honors],
       ["outreach", archive.outreach],
       ["skills", archive.skills],
@@ -49,6 +51,7 @@ describe("master career archive", () => {
       ...archive.education,
       ...archive.research,
       ...archive.publications,
+      ...archive.contributions,
       ...archive.honors,
       ...archive.outreach,
       ...archive.skills,

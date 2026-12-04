@@ -96,16 +96,16 @@ export const ResearchSchema = z.object({
   showInCv: z.boolean().default(true),
 });
 
-export const PublicationKindSchema = z.enum([
-  "manuscript",
-  "preprint",
-  "poster",
-  "talk",
-  "workshop",
-  "school",
-]);
+export const PUBLICATION_KINDS = ["manuscript", "preprint"] as const;
+export const CONTRIBUTION_KINDS = ["poster", "talk", "workshop", "school"] as const;
+
+export const PublicationOnlyKindSchema = z.enum(PUBLICATION_KINDS);
+export const ContributionKindSchema = z.enum(CONTRIBUTION_KINDS);
+
+export const PublicationKindSchema = z.enum([...PUBLICATION_KINDS, ...CONTRIBUTION_KINDS]);
 
 export type PublicationKind = z.infer<typeof PublicationKindSchema>;
+export type ContributionKind = z.infer<typeof ContributionKindSchema>;
 
 export const PublicationFigureSchema = z.object({
   src: z.string().min(1),
@@ -134,6 +134,14 @@ export const PublicationSchema = z.object({
   featured: z.boolean().default(false),
   showOnSite: z.boolean().default(true),
   showInCv: z.boolean().default(true),
+});
+
+export const PublicationRecordSchema = PublicationSchema.extend({
+  kind: PublicationOnlyKindSchema,
+});
+
+export const ContributionSchema = PublicationSchema.extend({
+  kind: ContributionKindSchema,
 });
 
 export const HonorSchema = z.object({
@@ -211,6 +219,8 @@ export type Profile = z.infer<typeof ProfileSchema>;
 export type Education = z.infer<typeof EducationSchema>;
 export type Research = z.infer<typeof ResearchSchema>;
 export type Publication = z.infer<typeof PublicationSchema>;
+export type PublicationRecord = z.infer<typeof PublicationRecordSchema>;
+export type Contribution = z.infer<typeof ContributionSchema>;
 export type Honor = z.infer<typeof HonorSchema>;
 export type Outreach = z.infer<typeof OutreachSchema>;
 export type SkillGroup = z.infer<typeof SkillGroupSchema>;
@@ -220,7 +230,8 @@ export interface MasterArchive {
   profile: Profile;
   education: Education[];
   research: Research[];
-  publications: Publication[];
+  publications: PublicationRecord[];
+  contributions: Contribution[];
   honors: Honor[];
   outreach: Outreach[];
   skills: SkillGroup[];
@@ -256,7 +267,11 @@ export function loadArchive(archiveDir = DEFAULT_ARCHIVE_DIR): MasterArchive {
   const research = loadYamlFile(path.join(archiveDir, "research.yaml"), z.array(ResearchSchema));
   const publications = loadYamlFile(
     path.join(archiveDir, "publications.yaml"),
-    z.array(PublicationSchema),
+    z.array(PublicationRecordSchema),
+  );
+  const contributions = loadYamlFile(
+    path.join(archiveDir, "contributions.yaml"),
+    z.array(ContributionSchema),
   );
   const honors = loadYamlFile(path.join(archiveDir, "honors.yaml"), z.array(HonorSchema));
   const outreach = loadYamlFile(path.join(archiveDir, "outreach.yaml"), z.array(OutreachSchema));
@@ -265,6 +280,8 @@ export function loadArchive(archiveDir = DEFAULT_ARCHIVE_DIR): MasterArchive {
   assertUniqueIds(education, "education.yaml");
   assertUniqueIds(research, "research.yaml");
   assertUniqueIds(publications, "publications.yaml");
+  assertUniqueIds(contributions, "contributions.yaml");
+  assertUniqueIds([...publications, ...contributions], "publications.yaml + contributions.yaml");
   assertUniqueIds(honors, "honors.yaml");
   assertUniqueIds(outreach, "outreach.yaml");
   assertUniqueIds(skills, "skills.yaml");
@@ -274,6 +291,7 @@ export function loadArchive(archiveDir = DEFAULT_ARCHIVE_DIR): MasterArchive {
     education,
     research: [...research].sort((a, b) => b.dateSort.localeCompare(a.dateSort)),
     publications: [...publications].sort((a, b) => b.dateSort.localeCompare(a.dateSort)),
+    contributions: [...contributions].sort((a, b) => b.dateSort.localeCompare(a.dateSort)),
     honors: [...honors].sort((a, b) => b.dateSort.localeCompare(a.dateSort)),
     outreach: [...outreach].sort((a, b) => b.dateSort.localeCompare(a.dateSort)),
     skills,
@@ -331,4 +349,59 @@ export function selectItemsForPreset<T extends { id: string; showInCv: boolean; 
       : false;
     return idMatch || tagMatch;
   });
+}
+
+const publicationKindSet = new Set<string>(PUBLICATION_KINDS);
+const contributionKindSet = new Set<string>(CONTRIBUTION_KINDS);
+
+export function isPublicationRecord(item: Pick<Publication, "kind">): boolean {
+  return publicationKindSet.has(item.kind);
+}
+
+export function isContributionRecord(item: Pick<Publication, "kind">): boolean {
+  return contributionKindSet.has(item.kind);
+}
+
+export function filterPublications(items: Publication[]): Publication[] {
+  return filterForSite(items).filter(isPublicationRecord);
+}
+
+export function filterContributions(items: Publication[]): Publication[] {
+  return filterForSite(items).filter(isContributionRecord);
+}
+
+export function getPublicationYears(items: Publication[]): number[] {
+  return [...new Set(items.map((item) => item.year))].sort((a, b) => b - a);
+}
+
+export function getPublicationTopics(items: Publication[]): string[] {
+  const seen = new Set<string>();
+  const allKinds = new Set<string>([...PUBLICATION_KINDS, ...CONTRIBUTION_KINDS]);
+  for (const item of items) {
+    for (const tag of item.tags) {
+      if (!allKinds.has(tag)) seen.add(tag);
+    }
+  }
+  return [...seen].sort((a, b) => a.localeCompare(b));
+}
+
+function normalizeAuthorName(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/-/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+export function isSelfAuthor(
+  author: string,
+  identity: Pick<Profile, "citationName" | "fullName">,
+): boolean {
+  const normalized = normalizeAuthorName(author);
+  return (
+    normalized === normalizeAuthorName(identity.citationName) ||
+    normalized === normalizeAuthorName(identity.fullName)
+  );
 }

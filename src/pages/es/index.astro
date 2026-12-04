@@ -86,7 +86,7 @@ const visibleSkills = archive.skills.filter((group) => group.showOnSite);
     </div>
     <div>
       {featuredPublications.map((item) => (
-        <PublicationCard item={item} locale={locale} labels={labels} />
+        <PublicationCard item={item} locale={locale} labels={labels} authorIdentity={profile} />
       ))}
     </div>
   </section>

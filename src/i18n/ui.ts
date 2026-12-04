@@ -6,6 +6,7 @@ export const ui = {
       home: "Home",
       research: "Research",
       publications: "Publications",
+      contributions: "Contributions",
       outreach: "Outreach",
       cv: "CV",
     },
@@ -24,7 +25,11 @@ export const ui = {
     archiveNote: "A living archive of research, teaching, and scientific outreach.",
     researchIntro:
       "Computational and theoretical work across nuclear physics, nuclear astrophysics, and open scientific data.",
-    publicationsIntro: "Manuscripts, preprints, posters, talks, and schools from the archive.",
+    publicationsIntro: "Peer-reviewed manuscripts and preprints from the archive.",
+    contributionsIntro:
+      "Conference posters, invited talks, workshops, and schools from the archive.",
+    seeContributions: "Looking for posters, talks, workshops, and schools? View Contributions",
+    seePublications: "Looking for manuscripts and preprints? View Publications",
     outreachIntro:
       "Making technical knowledge useful beyond the research group through teaching and citizen science.",
     cvIntro: "A printable overview of my academic training, research, and technical experience.",
@@ -37,15 +42,32 @@ export const ui = {
     talk: "Talks",
     workshop: "Workshops",
     school: "Schools",
+    kindSingular: {
+      manuscript: "Manuscript",
+      preprint: "Preprint",
+      poster: "Poster",
+      talk: "Talk",
+      workshop: "Workshop",
+      school: "School",
+    },
+    filterByYear: "Year",
+    filterByTopic: "Topic",
+    filterByType: "Type",
+    resetFilters: "Reset filters",
+    noMatchingPublications: "No publications match the selected filters.",
+    noMatchingContributions: "No contributions match the selected filter.",
+    viewRecord: "View record",
     copyBibtex: "Copy BibTeX",
     copied: "Copied",
     present: "Present",
+    backToTop: "Back to top",
   },
   es: {
     nav: {
       home: "Inicio",
       research: "Investigación",
       publications: "Publicaciones",
+      contributions: "Contribuciones",
       outreach: "Divulgación",
       cv: "CV",
     },
@@ -64,7 +86,11 @@ export const ui = {
     archiveNote: "Un archivo vivo de investigación, docencia y divulgación científica.",
     researchIntro:
       "Trabajo computacional y teórico en física nuclear, astrofísica nuclear y datos científicos abiertos.",
-    publicationsIntro: "Manuscritos, preprints, pósteres, charlas y escuelas del archivo.",
+    publicationsIntro: "Manuscritos arbitrados y preprints del archivo.",
+    contributionsIntro:
+      "Pósteres en congresos, charlas invitadas, talleres y escuelas del archivo.",
+    seeContributions: "¿Buscas pósteres, charlas, talleres y escuelas? Ver Contribuciones",
+    seePublications: "¿Buscas manuscritos y preprints? Ver Publicaciones",
     outreachIntro:
       "Hacer útil el conocimiento técnico fuera del grupo de investigación mediante docencia y ciencia ciudadana.",
     cvIntro:
@@ -78,11 +104,51 @@ export const ui = {
     talk: "Charlas",
     workshop: "Talleres",
     school: "Escuelas",
+    kindSingular: {
+      manuscript: "Manuscrito",
+      preprint: "Preprint",
+      poster: "Póster",
+      talk: "Charla",
+      workshop: "Taller",
+      school: "Escuela",
+    },
+    filterByYear: "Año",
+    filterByTopic: "Tema",
+    filterByType: "Tipo",
+    resetFilters: "Restablecer filtros",
+    noMatchingPublications: "No hay publicaciones que coincidan con los filtros seleccionados.",
+    noMatchingContributions: "No hay contribuciones que coincidan con el filtro seleccionado.",
+    viewRecord: "Ver registro",
     copyBibtex: "Copiar BibTeX",
     copied: "Copiado",
     present: "Presente",
+    backToTop: "Volver arriba",
   },
 } as const;
+
+const topicLabels: Record<string, { en: string; es: string }> = {
+  astrophysics: { en: "Astrophysics", es: "Astrofísica" },
+  "citizen-science": { en: "Citizen science", es: "Ciencia ciudadana" },
+  communication: { en: "Science communication", es: "Divulgación" },
+  computational: { en: "Computational", es: "Computacional" },
+  "data-science": { en: "Data science", es: "Ciencia de datos" },
+  leadership: { en: "Leadership", es: "Liderazgo" },
+  "nuclear-astrophysics": { en: "Nuclear astrophysics", es: "Astrofísica nuclear" },
+  "nuclear-physics": { en: "Nuclear physics", es: "Física nuclear" },
+  outreach: { en: "Outreach", es: "Divulgación" },
+  racimo: { en: "RACiMo", es: "RACiMo" },
+  rmf: { en: "RMF", es: "RMF" },
+  sph: { en: "SPH", es: "SPH" },
+  tov: { en: "TOV", es: "TOV" },
+  triumf: { en: "TRIUMF", es: "TRIUMF" },
+  "vs-imsrg": { en: "VS-IMSRG", es: "VS-IMSRG" },
+};
+
+export function formatTopicTag(tag: string, locale: Locale): string {
+  const mapped = topicLabels[tag];
+  if (mapped) return mapped[locale];
+  return tag.replace(/-/g, " ");
+}
 
 export function getUi(locale: Locale) {
   return ui[locale];

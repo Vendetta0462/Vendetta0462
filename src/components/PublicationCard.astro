@@ -1,62 +1,145 @@
 ---
-import type { Publication } from "../lib/archive";
-import { localize } from "../lib/archive";
+import type { Profile, Publication } from "../lib/archive";
+import { isSelfAuthor, localize } from "../lib/archive";
 import { renderMathHtml } from "../lib/text";
 import type { Locale } from "../lib/text";
-import type { getUi } from "../i18n/ui";
+import { formatTopicTag, type getUi } from "../i18n/ui";
 
 interface Props {
   item: Publication;
   locale: Locale;
   labels: ReturnType<typeof getUi>;
+  authorIdentity?: Pick<Profile, "citationName" | "fullName">;
 }
-const { item, locale, labels } = Astro.props;
+const {
+  item,
+  locale,
+  labels,
+  authorIdentity = { citationName: "N. Mantilla-Molina", fullName: "Nicolas Mantilla Molina" },
+} = Astro.props;
+const visibleFigure = item.figure?.kind === "paper-figure" ? item.figure : undefined;
+const displayTags = item.tags.filter((tag) => tag !== item.kind);
+const kindLabel = labels.kindSingular[item.kind] ?? item.kind;
 ---
 
 <article class="group border-t border-[var(--border-subtle)] py-6">
-  {item.figure && (
-    <figure class="mb-5 overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <img
-        class="aspect-[16/9] w-full object-contain"
-        src={item.figure.src}
-        alt={localize(item.figure.alt, locale)}
-        loading="lazy"
-        decoding="async"
+  <div
+    class:list={[
+      visibleFigure && "grid gap-5 md:grid-cols-[minmax(0,1fr)_220px] md:items-start md:gap-8",
+    ]}
+  >
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="tag font-mono uppercase">{kindLabel}</span>
+          {item.status && (
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">
+              {localize(item.status, locale)}
+            </span>
+          )}
+        </div>
+        <span class="font-mono text-xs text-[var(--text-muted)]">{item.year}</span>
+      </div>
+      <h3
+        class="mt-3 max-w-3xl text-xl font-semibold leading-snug"
+        set:html={renderMathHtml(localize(item.title, locale))}
       />
-      {item.figure.caption && (
-        <figcaption
-          class="border-t border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)]"
-          set:html={renderMathHtml(localize(item.figure.caption, locale))}
+      <p class="mt-2 text-sm text-[var(--text-muted)]">
+        {item.authors.map((author, index) => (
+          <>
+            {index > 0 && ", "}
+            {isSelfAuthor(author, authorIdentity) ? (
+              <strong class="font-semibold text-[var(--text-primary)]">{author}</strong>
+            ) : (
+              author
+            )}
+          </>
+        ))}
+      </p>
+      <p class="mt-1 text-sm text-[var(--text-secondary)]">
+        {localize(item.venue, locale)}
+        {item.location && ` · ${localize(item.location, locale)}`}
+      </p>
+      {item.summary && (
+        <p
+          class="mt-3 max-w-3xl text-sm leading-6 text-[var(--text-secondary)]"
+          set:html={renderMathHtml(localize(item.summary, locale))}
         />
       )}
-    </figure>
-  )}
-  <div class="flex flex-wrap items-baseline justify-between gap-2">
-    <span class="tag font-mono uppercase">{item.kind}</span>
-    <span class="font-mono text-xs text-[var(--text-muted)]">{item.year}</span>
-  </div>
-  <h3
-    class="mt-3 max-w-3xl text-xl font-semibold leading-snug"
-    set:html={renderMathHtml(localize(item.title, locale))}
-  />
-  <p class="mt-2 text-sm text-[var(--text-muted)]">{item.authors.join(", ")}</p>
-  <p class="mt-1 text-sm text-[var(--text-secondary)]">{localize(item.venue, locale)}</p>
-  {item.summary && (
-    <p
-      class="mt-3 max-w-3xl text-sm leading-6 text-[var(--text-secondary)]"
-      set:html={renderMathHtml(localize(item.summary, locale))}
-    />
-  )}
-  <div class="mt-4 flex flex-wrap gap-4 text-sm">
-    {item.url && <a href={item.url}>View record ↗</a>}
-    {item.bibtex && (
-      <button
-        type="button"
-        class="copy-bibtex underline underline-offset-4"
-        data-bibtex={item.bibtex}
-      >
-        {labels.copyBibtex}
-      </button>
+      {displayTags.length > 0 && (
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          {displayTags.map((tag) => (
+            <span class="rounded-sm border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
+              {formatTopicTag(tag, locale)}
+            </span>
+          ))}
+        </div>
+      )}
+      <div class="mt-4 flex flex-wrap gap-4 text-sm">
+        {item.url && (
+          <a href={item.url} target="_blank" rel="noopener noreferrer">
+            {labels.viewRecord} ↗
+          </a>
+        )}
+        {item.bibtex && (
+          <button
+            type="button"
+            class="copy-bibtex cursor-pointer underline underline-offset-4"
+            data-bibtex={item.bibtex}
+            data-label-default={labels.copyBibtex}
+            data-label-copied={labels.copied}
+          >
+            {labels.copyBibtex}
+          </button>
+        )}
+      </div>
+    </div>
+    {visibleFigure && (
+      <figure class="overflow-hidden rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <img
+          class="aspect-[4/3] w-full bg-white object-contain p-1.5"
+          src={visibleFigure.src}
+          alt={localize(visibleFigure.alt, locale)}
+          loading="lazy"
+          decoding="async"
+        />
+        {visibleFigure.caption && (
+          <figcaption
+            class="border-t border-[var(--border-subtle)] px-3 py-2 text-[11px] leading-snug text-[var(--text-muted)]"
+            set:html={renderMathHtml(localize(visibleFigure.caption, locale))}
+          />
+        )}
+      </figure>
     )}
   </div>
 </article>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".copy-bibtex").forEach((button) => {
+    if (button.dataset.copyBound === "true") return;
+    button.dataset.copyBound = "true";
+    button.addEventListener("click", async () => {
+      const bibtex = button.dataset.bibtex;
+      if (!bibtex) return;
+      try {
+        await navigator.clipboard.writeText(bibtex);
+      } catch {
+        const textarea = document.createElement("textarea");
+        textarea.value = bibtex;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+      const defaultLabel = button.dataset.labelDefault ?? button.textContent ?? "Copy BibTeX";
+      const copiedLabel = button.dataset.labelCopied ?? "Copied";
+      button.textContent = copiedLabel;
+      window.setTimeout(() => {
+        button.textContent = defaultLabel;
+      }, 2000);
+    });
+  });
+</script>
